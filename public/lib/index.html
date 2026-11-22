@@ -17,10 +17,12 @@ js:
 
     <div class="padded border-accent border-dashed-top">
         <h2><span class="icon-news-paper"></span> Recently Uploaded</h2>
+
         {%- assign stories = site.posts | where_exp: 'e', 'e.tags contains "short-story"' -%}
+        {% if site.data.comics and stories %}
+            {%- assign FEED = site.data.comics | concat: stories | sort: "date" | reverse -%}
 
-        {%- assign FEED = site.art | where_exp: 'e', 'e.category' | concat: stories | sort: "date" | reverse -%}
-
-        {% include widget/post-feed.liquid data=FEED limit=10 %}
+            {% include widget/lib-feed.liquid data=FEED limit=16 %}
+        {% endif %}
     </div>
 </article>

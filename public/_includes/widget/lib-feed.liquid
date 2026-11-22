@@ -1,0 +1,74 @@
+{%- assign DATA = include.data | where_exp: "item", "item.date <= site.time" -%}
+{%- assign limit = include.limit | default: DATA.size -%}
+{%- assign offset = include.offset | default: 0 -%}
+
+<div class="post-feed" data-nosnippet data-pagefind-ignore>
+    {%- for item in DATA offset:offset limit:limit -%}
+        {%- assign blog = false -%}
+        {%- if item.collection == 'posts' -%}
+            {%- assign blog = true -%}
+        {%- endif -%}
+
+        {%- capture link -%}
+            href="{{ item.url_alt | default: item.url }}" title="View {{ item.title }}"
+        {%- endcapture -%}
+
+        {%- capture thumbnail %}
+            {%- if item.thumbnail -%}
+                <img src="{{ item.thumbnail }}" class="ratio-1-1 border" alt="{{ item.alt | escape }}" data-link="{{ item.url }}" loading="lazy" {{ " " }}
+                    {%- if item.dime -%} width="{{ item.dime[0] }}" height="{{ item.dime[1] }}"  {%- endif -%}
+                >
+            {%- endif -%}
+        {%- endcapture -%}
+
+        {%- capture info -%}
+            <h2>
+                <a {{ link }}>{{ item.title }}</a>
+            </h2>
+
+            <div class="post-feed-time">
+                <time datetime="{{ item.date | date_to_xmlschema }}" class="h6 clr-gray">
+                    {{ item.date | date: "%B %-d, %Y" }}
+                </time>
+            </div>
+            
+
+            {%- if item.description -%}
+                <div class="blockquote">
+                    {{ item.description | markdownify }}
+                </div>
+            {%- endif -%}
+
+            {%- if item.w_comment or blog -%}
+                <p>
+                    {{ item.content | markdownify | strip_html | truncatewords: 50, '...' }}
+                </p>
+            {%- endif -%}
+            
+            <a {{ link }} class="h5 clr-accent-lt" ><span class="icon-star"></span> View Full »</a>
+        {%- endcapture -%}
+
+        {%- capture after -%}
+            {% if item.tags.size != 0 %}
+                <div class="item-tags border-dashed-top border-gray padded">
+                    {%- if blog -%}
+                        {%- for tag in item.tags -%}
+                            <a href="/blog/archive?t={{ tag }}" class="button">{{ tag }}</a>
+                        {%- endfor -%}
+                    {%- else -%}
+                        {%- for tag in item.tags -%}
+                            <a href="/{{ item.collection }}/archive?t={{ tag }}" class="button">{{ tag }}</a>
+                        {%- endfor -%}
+                    {%- endif -%}
+                </div>    
+            {% endif %}
+        {%- endcapture -%}
+
+        {% include widget/box.liquid
+            thumbnail = thumbnail 
+            info = info
+            after = after
+            tags = item.tags
+        %}
+    {%- endfor -%}
+</div>

@@ -5,6 +5,11 @@ module Jekyll
     module ImageHook
         Jekyll::Hooks.register :site, :post_read do |site|
             curr_time = Time.now
+            comics = {}
+            site.collections['comics'].docs.each do |e|
+                comics[e.data['slug']] = e.url
+            end
+
             site.collections.each do |label, col|
                 next unless col.metadata['gallery']
                 folder = File.join('snail/_img', label , 'img')
@@ -33,6 +38,10 @@ module Jekyll
                     if (doc.content.strip != '')
                         doc.data['w_comment'] = true
                         doc.content = doc.content.gsub(/\]\(_#{label}\//, "](/#{label}/p/")
+                    end
+
+                    if(doc.data['category'] && comics[doc.data['category']])
+                        doc.data['url_alt'] = "#{comics[doc.data['category']]}?p=#{doc.data['img']}"
                     end
 
                     tags = []
