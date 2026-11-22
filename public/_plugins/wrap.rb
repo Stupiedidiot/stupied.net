@@ -3,7 +3,7 @@ module StupiedMedia
     require 'time'
 
     date_start = Date.parse("2024-01-01")
-    date_end = Date.today >> -1
+    date_end = Date.today # >> -1
 
     Jekyll::Hooks.register :site, :post_read do |site|
         next unless site.config['deploying']
@@ -60,6 +60,7 @@ module StupiedMedia
             curr = curr >> 1
         end
 
+        months.pop
         site.data["wrap"] = months
     end
 end
