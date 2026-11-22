@@ -38,6 +38,11 @@ module StupiedMedia
                 title = curr.strftime("%B %Y")
                 filename = curr.strftime("%Y-%m")
                 url = "/#{ folder }/#{ filename }"
+                
+                if data['art']
+                    thumbnail = data['art'][0].data['thumbnail']
+                    alt = data['art'][0].data['alt']
+                end
 
                 data = {
                     "date" => curr.to_time,
@@ -45,6 +50,8 @@ module StupiedMedia
                     "url" => url,
                     "data" => data,
                     "index" => months.size,
+                    "thumbnail" => thumbnail,
+                    "alt" => alt
                 }
                 if text[filename]
                     data['content'] = text[filename]

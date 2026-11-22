@@ -1,0 +1,46 @@
+{%- capture thumbnail -%}
+    {% if page.thumbnail %}
+        <img src="{{ page.thumbnail }}" alt="{{ page.alt }}" class="border ratio-1-1">
+    {% endif %}
+{%- endcapture -%}
+
+{%- capture info -%}
+    <div class="tooltip">
+        <h1>
+            <time datetime="{{ page.date | date_to_xmlschema }}">
+                {{ page.title }} Wrapped
+            </time>
+        </h1>
+        
+        {% if page.content %}
+            {{ page.content | markdownify }}
+            
+            {% assign count = page.content | number_of_words %}
+            {% assign min = count | divided_by: 200 %}
+            {% if min < 1 %}{% assign min = 1 %}{% endif %}
+            
+            <span>{{ count }} words (~{{ min }} min{% unless min == 1%}s{% endunless %})</span>
+        {% endif %}
+    </div>
+{%- endcapture -%}
+
+{%- capture after -%}
+    <div class="padded border-top border-gray border-dashed">
+        <details close>
+            <summary>
+                <span class="h4">Da Numbers</span>
+            </summary>
+            <div>
+                {% include wrap/summary.liquid item=page %}
+            </div>
+        </details>
+    </div>
+{%- endcapture -%}
+
+<header class="padded">
+    {% include widget/box.liquid
+        thumbnail = thumbnail 
+        info = info
+        after = after
+    %}
+</header>

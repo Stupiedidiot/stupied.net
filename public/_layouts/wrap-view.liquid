@@ -3,13 +3,11 @@ layout: wrap
 
 js:
 - /meta/js/lightbox.js
+- /meta/js/tooltip.js
 ---
 
-<article>
-    <div class="padded">
-        <h1>{{ page.title }} Wrapped</h1>
-        {{ page.content | markdownify }}
-    </div>
+<article>   
+    {% include wrap/header.liquid item=page %}
 
     <div data-nosnippet data-pagefind-ignore>
         {% if page.data.art %}

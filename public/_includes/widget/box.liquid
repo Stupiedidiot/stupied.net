@@ -4,15 +4,15 @@
     {%- endif -%}    
 ">
 
-    <div class="post-feed-flex padded">
+    <div class="box-flex padded">
         {% assign thumbnail = include.thumbnail | strip %}    
         {% if thumbnail != "" %}
-            <div class="post-feed-thumbnail">
+            <div class="box-thumbnail">
                 {{ include.thumbnail }}
             </div>
         {% endif %}
 
-        <div class="post-feed-info">
+        <div class="box-info">
             {{ include.info }}                
         </div>
     </div>

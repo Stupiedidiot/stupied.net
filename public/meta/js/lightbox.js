@@ -4,7 +4,7 @@ targets:
   - ".lightbox-targets img"
   - "header .header-thumb"
   - ".content img:not(.sign-off)"
-  - ".post-feed-thumbnail img"
+  - ".post-feed img"
 ---
 
 function wrap(el, wrapper) { el.parentNode.insertBefore(wrapper, el); wrapper.appendChild(el); }

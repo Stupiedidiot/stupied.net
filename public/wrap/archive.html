@@ -28,10 +28,10 @@ title: Monthly Wrapped Archive
             {% for month in year.items %}
               <a href="{{ month.url }}">
                 <div class="border border-gray">
-                  <img src="{{ month.data.art[0].thumbnail }}" alt="{{ month.data.art[0].alt }}" loading="lazy" class="border-bottom border-gray">
+                  <img src="{{ month.thumbnail }}" alt="{{ month.alt }}" loading="lazy" class="border-bottom border-gray">
                   <div class="padded">
                     <h3>{{ month.date | date: "%B" }}</h3>
-                    {% include widget/wrap-summary.liquid item=month %}
+                    {% include wrap/summary.liquid item=month %}
                   </div>
                 </div>
               </a>
