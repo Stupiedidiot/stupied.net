@@ -751,3 +751,5 @@ If you ever get around to answering it, please drop your website below! Honestly
 - [ordainedmotion.neocities.org](https://ordainedmotion.neocities.org/dir/inner/posts/2026-07-06-Artist-100-Questionaire)
 - [jadeeverstone.com](https://jadeeverstone.com/everlog/posts/2026/100-questions-for-artists)
 - [spearsdracona.com](https://www.spearsdracona.com/blog/2026-04-06-100-questions-for-artists/)
+- [artofgaming.net](https://artofgaming.net/posts/100-questions-for-artists/)
+- [nullmi.space](https://nullmi.space/myblog/extras/100artistquestions.html)

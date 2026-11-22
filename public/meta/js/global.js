@@ -12,7 +12,7 @@ if (THEME) {
 const USER_AGENT = navigator.userAgent.toLowerCase();
 const CRAWLERS = {
   {%- for e in site.data.meta.crawlers -%}
-    {{ e | jsonify}}: true
+    {{ e | downcase | jsonify}}: true
     {%- unless forloop.last -%},{%- endunless -%}
   {%- endfor -%}
 }
