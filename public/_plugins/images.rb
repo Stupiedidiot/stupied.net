@@ -6,7 +6,8 @@ module Jekyll
         Jekyll::Hooks.register :site, :post_read do |site|
             curr_time = Time.now
             comics = {}
-            site.collections['comics'].docs.each do |e|
+            
+            site.collections&.dig('comics')&.docs&.each do |e|
                 comics[e.data['slug']] = e.url
             end
 
