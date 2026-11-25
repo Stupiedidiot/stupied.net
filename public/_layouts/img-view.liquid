@@ -33,7 +33,7 @@ js:
                             {% if comic.description %}
                                 {{ comic.description | markdownify }}
                             {% endif %}
-                            <a href="{{ comic.url }}?p={{ page.img }}" class="h5 clr-accent-lt">More Comics »</a>
+                            <a href="{{ page.url_alt }}" class="h5 clr-accent-lt"><span class="icon-star"></span> More Comics »</a>
                     {%- endcapture -%}
 
                     {% include widget/box.liquid
