@@ -1,9 +1,67 @@
 ---
-
 title: Contact
 description: Contact Me!
+
+data:
+- title: Friendship
+  text: |
+    Apologizes in advance if I appear standoffish. It is done deliberately to minimize the possibility of parasocial interactions. Try to remember we are strangers. You know me as well as I know you. If we hit it off, cool! But please don't expect much.
+
+- title: Neighbors
+  text: |
+    Please don't ask me to trade buttons. It feels akin to a f2f scheme and I do not like it. There is no faster way to get me to not link your site than asking me to link it. The websites featured in my [outlinks](/outlinks/) are hand picked out of genuine love not obligation! I hope that you do the same.
+
+- title: Commission
+  text: |
+    You can view additional details over [here](/commission/).
+
+- title: Collaboration
+  text: |
+    Unless we already know each other beforehand, it is very unlikely to happen. Already have too much personal projects and have no interest in adding more. If you want to shoot your shot anyways, make sure you have the following: 
+    - A portfolio / examples of your own work.
+    - A budget - No, I will not do work for free ty :)
+    - Pitch of your idea and why you need me specifically.
+
+- title: Assistance
+  text: |
+    Not that good with a lot of things but I'd like to help with what I can.
+
+    
+    <div class="h5"><span class="icon-thumbs-up"></span> What I Can</div>
+    
+    - Explaining how my website code works. Pointing to references to help you learn programming.
+    - Western cartoon recommendations.
+    - Sending cute dog images.
+
+    <div class="h5"><span class="icon-thumbs-down"></span> What I Can't</div>
+
+    - Troubleshooting you code. Consider heading to **[r/neocities](https://www.reddit.com/r/neocities)** instead.
+    - Art tips and critiques. Personally don't feel comfortable doing it.
+    - Monetary assistance,,,
 ---
-<article class="padded">
-	<h1>{{ page.title }}</h1>
-	<p>Will make a proper contact page, eventually. Feel free to message me in <a href="https://artfight.net/~Stupied">Artfight</a>, since I frequent there...!</p>
+<article>
+	<div class="padded border-dashed-bottom border-gray">
+    <h1>{{ page.title }}</h1>
+    <p>This page is obfuscated on purpose, so if you found it that means you were really looking. So, what you here for?</p>
+
+    <div class="post-feed">
+      {% for item in page.data %}
+        <div class="padded border border-gray">
+          <details close>
+            <summary>
+              <span class="h4">{{ item.title }}</span>
+            </summary>
+            <div>
+              {{ item.text | markdownify }}
+            </div>
+          </details>
+        </div>
+      {% endfor %}
+    </div>
+  </div>
+  
+  <div class="padded">
+    <h2>Alrighty, Ready!!</h2>
+    <p>Head over and fill up the <a href="{{ site.contact }}">contact form</a>, thank you.</p>
+  </div>
 </article>
