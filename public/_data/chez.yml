@@ -40,11 +40,18 @@
   - title: Musicals
     link: /media/musicals
 
+  - title: Media Log
+    link: /media/
+
+# ｡･:*:･ﾟ★,｡･:*:･ﾟ☆｡ ｡･:*:･ﾟ★,｡･:*:･ﾟ☆｡
+
+- label: Digital Clubs
+  items: 
   - title: Bookbug
     link: /bookbug/
 
-  - title: Media Log
-    link: /media/
+  - title: Digital Drive-in
+    link: /drivein/
 
 # ｡･:*:･ﾟ★,｡･:*:･ﾟ☆｡ ｡･:*:･ﾟ★,｡･:*:･ﾟ☆｡
 

@@ -61,6 +61,7 @@ yapping:
                 </div>
             </fieldset>
 
+            <!-- future me think of a better system ty -->
             <fieldset>
                 <legend>
                     <h2>Tier Lists</h2>
@@ -77,8 +78,20 @@ yapping:
                 </div>
             </fieldset>
 
-            <h2>Bookbug</h2>
-            <p><a href="https://bookbug.neocities.org/">Bookbug</a>, is a digitak Book Club hosted in Neocities. You can read my reviews for them over <a href="/bookbug/">here</a>.</p>
+            <fieldset>
+                <legend>
+                    <h2>Digital Clubs</h2>
+                </legend>
+
+                <div>
+                    <ul>
+                        {%- assign REVIEWS = site.data.chez | where: 'label', 'Digital Clubs' | first -%}
+                        {%- for e in REVIEWS.items -%}
+                            <li><a href="{{ e.link }}">{{ e.title }}</a></li>
+                        {%- endfor -%}
+                    </ul>
+                </div>
+            </fieldset>
         </div>
     </div>
 </div>
