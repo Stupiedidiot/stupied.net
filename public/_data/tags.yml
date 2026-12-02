@@ -257,6 +257,10 @@ media:
   - comic
   - game
 
+media_clubs:
+  - drivein
+  - bookbug
+
 media_studio:
   - dreamworks
   - disney

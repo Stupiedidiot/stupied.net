@@ -13,4 +13,4 @@ tags:
 pinned: true
 ---
 
-Artfight attack by [Daomecau77](https://artfight.net/attack/11473421).
+Artfight attack by [Daomecau77](https://artfight.net/attack/11473421). They are so raughhhh,,, I get cuteness aggression everytime I see this drawing.

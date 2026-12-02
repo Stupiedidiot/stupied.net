@@ -36,11 +36,13 @@ js:
                             <a href="{{ page.url_alt }}" class="h5 clr-accent-lt"><span class="icon-star"></span> More Comics »</a>
                     {%- endcapture -%}
 
-                    {% include widget/box.liquid
-                        thumbnail = thumbnail
-                        info = info
-                        after = toc 
-                    %}
+                    <div data-nosnippet data-pagefind-ignore>
+                        {% include widget/box.liquid
+                            thumbnail = thumbnail
+                            info = info
+                            after = toc 
+                        %}
+                    </div>
                 {% endif %}
             {% endif %}
 

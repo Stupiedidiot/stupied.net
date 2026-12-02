@@ -58,8 +58,35 @@ category: media
         </fieldset>
     </article>
 
+    {% comment %} future stupied please change this ty {% endcomment %}
+
+    {% if page.tags contains "bookbug" %}
+        <div class="padded border-dashed-top border-gray" data-nosnippet data-pagefind-ignore>
+            <span class="h2">
+                Bookbug
+            </span>
+            {{ site.data.clubs.bookbug | markdownify }}
+
+            <a href="/bookbug/" class="h5 clr-accent-dk"><span class="icon-star"></span> Other Entries »</a>
+        </div>
+    {% endif %}
+
+    {% if page.tags contains "drivein" %}
+        <div class="padded border-dashed-top border-gray" data-nosnippet data-pagefind-ignore>
+            <span class="h2">
+                The Digital Drive-In
+            </span>
+            {{ site.data.clubs.drivein | markdownify }}
+
+            <a href="/drivein/" class="h5 clr-accent-dk"><span class="icon-star"></span> Other Entries »</a>
+        </div>
+    {% endif %}
+
     {%- capture HOME -%}
         /{{ page.collection }}/archive
     {%- endcapture -%}
-    {% include widget/nextprev.liquid prev=page.previous next=page.next home=HOME %}
+    
+    <div class="border-top border-accent">
+        {% include widget/nextprev.liquid prev=page.previous next=page.next home=HOME %}
+    </div>
 </div>

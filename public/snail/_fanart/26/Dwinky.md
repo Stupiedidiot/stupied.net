@@ -13,4 +13,4 @@ tags:
 pinned: true
 ---
 
-Artfight attack by [Dwinky]([https://artfight.net/attack/12621412](https://artfight.net/attack/16471644.mary-and-psyche)).
+Artfight attack by [Dwinky]([https://artfight.net/attack/12621412](https://artfight.net/attack/16471644.mary-and-psyche)). I love how dorky looking their mii's are!!!!
