@@ -6,7 +6,7 @@ const THEME_VER = "theme_v2";
 const THEME = localStorage.getItem(THEME_VER);
 
 if (THEME) {
-  themeToggle(THEME);
+  themeSwap(THEME);
 }
 
 const USER_AGENT = navigator.userAgent.toLowerCase();
@@ -20,28 +20,25 @@ const CRAWLERS = {
 if (  
   WARNED != "true" &&
   window.location.pathname != "/meta/warning" &&
-  !CRAWLERS[USER_AGENT]
+  !CRAWLERS[USER_AGENT] &&
+  window.location.hostname !== "web.archive.org"
 ) {  
   window.location.href = '/meta/warning?' + window.location.pathname + window.location.search;
 }
 
 // light+light
-function themeToggle(theme) {
-  let s = themeSplit(theme); 
-  localStorage.setItem(THEME_VER, theme);
-  themeSet(s[0]);
-  themeSetGiscus(s[1]);
-}
-
-function themeSplit(str){
-  return str.split("+");  
+function themeSwap(theme) {
+  let [name, giscus] = theme.split("+"); 
+  document.querySelector('html').dataset.stupiedTheme = name;
+  themeSwapGiscus(giscus);
 }
 
 function themeSet(theme) {
-  document.querySelector('html').dataset.stupiedTheme = theme;
+  localStorage.setItem(THEME_VER, theme);
+  themeSwap(theme);
 }
 
-function themeSetGiscus(theme) {
+function themeSwapGiscus(theme) {
   const iframe = document.querySelector('iframe.giscus-frame');
   if (!iframe) return;
 

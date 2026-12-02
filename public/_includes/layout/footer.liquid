@@ -43,8 +43,8 @@
         <hr>
 
         <div id="theme_switcher">
-            <label for="themeToggler" class="h6">Theme:</label>
-            <select name="themeToggler" id="themeToggler" onchange="themeToggle(this.value)">
+            <label for="themeSwap" class="h6">Theme:</label>
+            <select name="themeSwap" id="themeSwap" onchange="themeSet(this.value)">
                 <option disabled selected>Select theme!</option>
                 {%- for item in site.themes -%}
                     <option value="{{ item.id }}+{{ item.type | default: item.id }}">{{ item.title }}</option>
