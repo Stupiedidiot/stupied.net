@@ -6,5 +6,6 @@ tags:
   - fanart
   - hermitcraft
   - minecraft
+alt: A digital illustration of Postmaster Pearl from Hermitcraft.
 ---
 

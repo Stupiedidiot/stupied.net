@@ -6,5 +6,6 @@ tags:
   - ocs
   - psych
   - lily
+alt: A digital headshot of Lily Odd.
 ---
 

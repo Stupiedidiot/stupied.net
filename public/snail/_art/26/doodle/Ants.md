@@ -1,7 +1,7 @@
 ---
 ext: jpg
 date: 2026-11-03T21:06
-alt:
+alt: A digital drawing of Issac Dick putting bows on Kooky's hair while she happily burns ants.
 extra:
   - 26/doodle/Bombs.jpg
 tags:

@@ -1,7 +1,7 @@
 ---
 ext: jpg
 date: 2026-08-21T14:02
-alt:
+alt: A digital drawing of Kooky and Juan Dela Cruz on a Pump it Up machine.
 tags:
   - digital
   - ocs

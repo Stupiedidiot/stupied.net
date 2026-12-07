@@ -7,5 +7,6 @@ tags:
   - pepper
   - dissent
   - kit
+alt: A digital doodle of Pepper resting her head on top Kit.
 ---
 
