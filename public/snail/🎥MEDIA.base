@@ -4,7 +4,7 @@ filters:
     - file.ext == "md"
 formulas:
   thumbnail: image("media/img/" + file.name.lower() + ".jpg")
-  Status: if(file.path.contains('/f/'), image("green.png"), image("red.png"))
+  Status: if(done, image("green.png"), image("red.png"))
   title: if(note.title != null, note.title, file.name.replace("-", " "))
   ranking: if(note.rank == "S", 0, note.rank)
 properties:

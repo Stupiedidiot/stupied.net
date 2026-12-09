@@ -3,7 +3,7 @@ module StupiedMedia
 
     default_date = Time.parse("2007-04-07")
     Jekyll::Hooks.register :media, :post_init do |doc|
-        unless doc.relative_path.include?("/f/")
+        unless doc.data['done']
             doc.data['date'] = default_date
         end
     end
