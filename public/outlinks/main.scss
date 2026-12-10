@@ -1,4 +1,7 @@
-<style>
+---
+layout: none
+---
+
 :root {
     --yellow: #ffcb67;
     --orange: #ec7239;
@@ -25,13 +28,14 @@ body {
 
 h2 {
     color: var(--yellow);
+    &:nth-of-type(n+2) {
+        margin-top: 2rem;
+        padding-top: 2rem;
+        border-top: 2px dashed var(--orange);
+    }
 }
 
-h2:nth-of-type(n+2) {
-    margin-top: 2rem;
-    padding-top: 2rem;
-    border-top: 2px dashed var(--orange);
-}
+
 
 #list {
     z-index: 2;
@@ -42,30 +46,36 @@ h2:nth-of-type(n+2) {
     box-sizing: border-box;
     max-height: 100vh;
     overflow-y: auto;
+
+    > div {
+        font-size: 1rem;
+        margin-top: 1rem;
+    }
+
+    a {
+        &:after {
+            opacity: 0;
+            transform: translateX(-100%);
+            display: inline-block;
+            margin-left: 0.5rem;
+            content: " »";
+            transition: 0.1s;
+        }
+    }
+
+    &:hover {
+        color: var(--yellow);
+
+        &:after {
+            opacity: 1;
+            transform: none;
+        }
+
+    }
 }
 
-#list a:after {
-    opacity: 0;
-    transform: translateX(-100%);
-    display: inline-block;
-    margin-left: 0.5rem;
-    content: " »";
-    transition: 0.1s;
-}
 
-#list a:hover {
-    color: var(--yellow);
-}
 
-#list a:hover:after {
-    opacity: 1;
-    transform: none;
-}
-
-#list > div {
-    font-size: 1rem;
-    margin-top: 1rem;
-}
 
 #icons {
     position: absolute;
@@ -151,73 +161,75 @@ h2:nth-of-type(n+2) {
 }
 
 #solar-system {
-    a[href="#goldhillmall"] {
-        --top: 20%;
-        --left: 35%;
-        animation-direction: reverse;
-    }
+    #star- {
+        &1 {
+            --top: 20%;
+            --left: 35%;
+            animation-direction: reverse;
+        }
 
-    a[href="#toothachesplinter"] {
-        --top: 50%;
-        --left: 30%;
-    }
+        &2 {
+            --top: 50%;
+            --left: 30%;
+        }
 
-    a[href="#selachemist"] {
-        --top: 25%;
-        --left: 70%;
-        --width: 8%;
-    }
+        &3 {
+            --top: 25%;
+            --left: 70%;
+            --width: 8%;
+        }
 
-    a[href="#literalhat"] {
-        --top: 40%;
-        --left: 55%;
-    }
+        &4 {
+            --top: 40%;
+            --left: 55%;
+        }
 
-    a[href="#arataka"] {
-        --top: 70%;
-        --left: 65%;
-        --width: 8%;
-        animation-direction: reverse;
-    }
+        &5 {
+            --top: 70%;
+            --left: 65%;
+            --width: 8%;
+            animation-direction: reverse;
+        }
 
-    a[href="#espy"] {
-        --top: 40%;
-        --left: 10%;
-        --width: 8%;
-        animation-direction: reverse;
-    }
+        &6 {
+            --top: 40%;
+            --left: 10%;
+            --width: 8%;
+            animation-direction: reverse;
+        }
 
-    a[href="#wifu"] {
-        --top: 5%;
-        --left: 25%;
-        --width: 8%;
-        animation-direction: reverse;
-    }
+        &7 {
+            --top: 5%;
+            --left: 25%;
+            --width: 8%;
+            animation-direction: reverse;
+        }
 
-    a[href="#slushienova"] {
-        --top: 60%;
-        --left: 0%;
-        --width: 8%;
-    }
+        &8 {
+            --top: 60%;
+            --left: 0%;
+            --width: 8%;
+        }
 
-    a[href="#garpejio"] {
-        --top: 90%;
-        --left: 30%;
-        --width: 8%;
-        animation-direction: reverse;
-    }
+        &9 {
+            --top: 90%;
+            --left: 30%;
+            --width: 8%;
+            animation-direction: reverse;
+        }
 
-    a[href="#bovine"] {
-        --top: 5%;
-        --left: 70%;
-        --width: 8%;
-    }
+        &10 {
+            --top: 5%;
+            --left: 70%;
+            --width: 8%;
+        }
 
-    a[href="#dwinky"] {
-        --top: 44%;
-        --left: 90%;
-        --width: 8%;
-        animation-direction: reverse;
+        &11 {
+            --top: 44%;
+            --left: 90%;
+            --width: 8%;
+            animation-direction: reverse;
+        }
     }
 }
 
@@ -256,33 +268,46 @@ h2:nth-of-type(n+2) {
     width: 100%;
     height: 100%;
     position: absolute;
+
+    > div {
+        display: none;
+        &:target { display: block; }
+
+        > a {
+            font-weight: bolder;
+            font-family: var(--display-font);
+            &:hover { color: var(--yellow); }
+        }
+    }
+
+    > div > div {
+        z-index: 3;
+        position: absolute;
+        width: 90%;
+        box-sizing: border-box;
+        top: 50vh;
+        left: 50%;
+        transform: translateY(-50%) translateX(-65%);
+        max-width: 400px;
+        background-color: var(--darkest-blue);
+        padding: 1rem;
+        color: white;
+
+
+        --c: var(--orange);
+        --w:2px;
+        filter:
+        drop-shadow(var(--w)0 0 var(--c))
+        drop-shadow(calc(var(--w) * -1) 0 0 var(--c))
+        drop-shadow(0 var(--w)0 var(--c))
+        drop-shadow(0 calc(var(--w) * -1) 0 var(--c));
+    }
+
+    iframe {
+        margin: auto;
+    }
 }
 
-#view > div { display: none; }
-#view > div:target { display: block; }
-
-#view > div > div {
-    z-index: 3;
-    position: absolute;
-    width: 90%;
-    box-sizing: border-box;
-    top: 50vh;
-    left: 50%;
-    transform: translateY(-50%) translateX(-65%);
-    max-width: 400px;
-    background-color: var(--darkest-blue);
-    padding: 1rem;
-    color: white;
-
-
-    --c: var(--orange);
-    --w:2px;
-    filter:
-    drop-shadow(var(--w)0 0 var(--c))
-    drop-shadow(calc(var(--w) * -1) 0 0 var(--c))
-    drop-shadow(0 var(--w)0 var(--c))
-    drop-shadow(0 calc(var(--w) * -1) 0 var(--c));
-}
 
 .view-thumb {
     display: block;
@@ -305,41 +330,36 @@ h2:nth-of-type(n+2) {
     display: block;
 }
 
-#view iframe {
-    margin: auto;
-}
-
-#view div > a {
-    font-weight: bolder;
-    font-family: var(--display-font);
-}
-
-#view a:hover { color: var(--yellow); }
-
 
 @media only screen and (max-width: 500px) {
     #view > div > div {
         top: 20%;
         transform: translateX(-50%);
         text-align: center;
-    }
 
-    #view>div>div>img {
-        float: none;
-        margin: auto;
-        transform: translateY(-50%) scale(180%);
+        > img {
+            float: none;
+            margin: auto;
+            transform: translateY(-50%) scale(180%);
+        }
     }
 }
 
 #button-wall a {
     display: inline-block!important;
 }
-#button button {
-    padding: 0;
-    border: none;
-    background-color: unset;
+#button {
+    button {
+        padding: 0;
+        border: none;
+        background-color: unset;
+    }
+    
+    img {
+        display: block;
+    }
+    
+    h2 {
+        margin-top: 1rem;
+    }
 }
-
-#button img {display: block;}
-#button h2 {margin-top: 1rem;}
-</style>
