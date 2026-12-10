@@ -1,0 +1,25 @@
+---
+layout: none
+---
+
+[
+    {% for item in site.outlinks %}
+        {
+            "date": {{ item.date | jsonify }},
+            "slug": {{ item.slug | jsonify }},
+            "title": {{ item.title | jsonify }},
+            "url" : {{ item.url | jsonify }}
+            
+            {% if item.description %}
+                ,"description": {{ item.description | jsonify }}
+            {% endif %}
+
+            
+            {% assign test = item.content | strip %}
+            {% unless test == "" %}
+                ,"content": {{ item.content | jsonify }}
+            {% endunless %}
+        }
+        {%- unless forloop.last -%},{%- endunless -%}
+    {% endfor %}    
+]
