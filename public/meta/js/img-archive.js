@@ -42,7 +42,7 @@ async function start() {
     link.title = el.title;
 
     let img = document.createElement('img');
-    img.dataset.src = FOLDER_IMG + el.img;
+    img.dataset.src = el.thumbnail;
     img.loading = 'lazy';
     img.src = "#";
     link.append(img);

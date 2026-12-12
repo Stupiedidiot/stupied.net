@@ -1,6 +1,8 @@
 ---
 layout: none
 ---
+
+// TODO: please update the code here huhhu
 function wrap(el, wrapper) { el.parentNode.insertBefore(wrapper, el); wrapper.appendChild(el); }
 
 var lightbox = document.createElement('div');
