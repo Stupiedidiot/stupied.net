@@ -4,7 +4,11 @@ title: "stupied stuff!"
 description: "Website for Stupied's stupid stuff"
 keywords: [stupied,art,comics,blog,ocs]
 
+
 contact: https://forms.gle/3rbLvtxnWLjdEadc9
+placeholder:
+  img: "/meta/img/placeholder.png"
+  dime: [4,3]
 
 themes:
 - id: light

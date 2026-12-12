@@ -15,11 +15,11 @@ module StupiedMedia
 
         if docs
             docs.docs.each do |doc|
-                slug = "#{doc.basename.sub('.md', '').downcase}.jpg"
+                slug = "#{doc.data['slug'].downcase}.jpg"
+                doc.data['img'] = slug
                 
                 raw = File.join(site.source, "/snail/_img", folder, slug)
                 if File.exist?(raw)
-                    doc.data['img'] = slug
                     doc.data['thumbnail'] = File.join(folder, slug)
                     
                     dime = FastImage.size(raw)
@@ -29,8 +29,7 @@ module StupiedMedia
                         doc.data['dime'] = [0,0]
                     end
                 else
-                    doc.data['img'] = placeholder
-                    doc.data['thumbnail'] = File.join(folder, placeholder)
+                    doc.data['thumbnail'] = site.config['placeholder']['img']
                     doc.data['dime'] = [4,3]
                 end
 

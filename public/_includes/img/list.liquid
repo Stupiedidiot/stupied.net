@@ -15,7 +15,12 @@
         {% continue %}
     {% endif %}
     {
-        "img": {{ item.img | jsonify }},
+
+        {%- if item.img -%}
+            "img": {{ item.img | jsonify }},
+        {%- endif -%}
+
+        "thumbnail": {{ item.thumbnail | jsonify }},
         "url": {{ item.url | jsonify }}
 
         {%- if item.date -%}
