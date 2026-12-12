@@ -5,6 +5,11 @@ layout: none
 [
     {% for item in site.outlinks %}
         {
+            "thumbnail": {{ item.thumbnail | jsonify }},
+            {% if item.button %}
+                "button": {{ item.button | jsonify }},
+            {% endif %}
+
             "date": {{ item.date | jsonify }},
             "slug": {{ item.slug | jsonify }},
             "title": {{ item.title | jsonify }},
