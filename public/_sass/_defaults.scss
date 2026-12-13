@@ -101,9 +101,15 @@ select {
     font-family: var(--font-body);
     background-color: var(--color-accent-lter);
     border: 1px solid var(--color-accent);
-    color: var(--color-accent-dkest);
+    color: var(--color-text);
     border-radius: 4px;
     padding: 0.3rem;
+
+    // TODO: better var colors for gray - update the theme system
+    &:disabled {
+        background-color: var(--color-gray);
+        border: 1px solid var(--color-text);
+    }
 }
 
 option {

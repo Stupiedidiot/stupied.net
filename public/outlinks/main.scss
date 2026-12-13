@@ -11,6 +11,13 @@ layout: none
     --darker-blue: #0d0d1f;
     --darkest-blue: #0c0716;
     --color-accent: var(--yellow);
+    --color-accent-lter: var(--dark-blue);
+    --color-accent-ltest: var(--darker-blue);
+    --color-text: white;
+}
+
+button:disabled {
+    display: none;
 }
 
 body {
@@ -22,7 +29,7 @@ body {
     position: relative;
     background-color: var(--dark-blue);
     background-image: url(./img/scribble.png);
-    color: white;
+    color: var(--color-text);
 }
 
 
@@ -63,7 +70,7 @@ h2 {
         }
     }
 
-    &:hover {
+    a:hover {
         color: var(--yellow);
 
         &:after {
@@ -73,9 +80,6 @@ h2 {
 
     }
 }
-
-
-
 
 #icons {
     position: absolute;
@@ -120,18 +124,18 @@ h2 {
 #x {
     position: relative;
     animation: infinite linear idle 100s;
-}
 
-#x>div {
-    transition: var(--transition-time);
-    transform: rotate(var(--x));
+    > div {
+        transition: var(--transition-time);
+        transform: rotate(var(--x));
+    }
 }
 
 #galaxy {
     width: 100%;
 }
 
-#solar-system a {
+.star {
     --c: var(--darker-blue);
     --w: 3px;
     filter:
@@ -149,19 +153,19 @@ h2 {
     --width: 12%;
     width: var(--width);
     animation: infinite linear idle 30s;
-}
 
-#solar-system a:hover {
-    --c: var(--orange);
-}
+    &:hover {
+        --c: var(--orange);
+    }
 
-#solar-system a img {
-    width: 100%;
-    animation: infinite flicker 3s;
+    & img {
+        width: 100%;
+        animation: infinite flicker 3s;
+    }
 }
 
 #solar-system {
-    #star- {
+    #star_ {
         &1 {
             --top: 20%;
             --left: 35%;
@@ -285,14 +289,14 @@ h2 {
         position: absolute;
         width: 90%;
         box-sizing: border-box;
-        top: 50vh;
         left: 50%;
-        transform: translateY(-50%) translateX(-65%);
         max-width: 400px;
         background-color: var(--darkest-blue);
         padding: 1rem;
         color: white;
 
+        top: 20%;
+        transform: translateX(-50%);
 
         --c: var(--orange);
         --w:2px;
@@ -315,8 +319,8 @@ h2 {
     aspect-ratio: 1/1;
     border-radius: 50%;
     border: 3px solid var(--darkest-blue);
-    transform: translateX(65%) scale(220%);
-    float: right;
+    transform: translateY(-50%) scale(180%);
+    // float: right;
     object-fit: cover;
     object-position: 0;
 }
@@ -330,24 +334,10 @@ h2 {
     display: block;
 }
 
-
-@media only screen and (max-width: 500px) {
-    #view > div > div {
-        top: 20%;
-        transform: translateX(-50%);
-        text-align: center;
-
-        > img {
-            float: none;
-            margin: auto;
-            transform: translateY(-50%) scale(180%);
-        }
-    }
-}
-
 #button-wall a {
     display: inline-block!important;
 }
+
 #button {
     button {
         padding: 0;
