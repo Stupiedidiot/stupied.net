@@ -27,3 +27,5 @@ I don't like wasting other people's time. If you come to my website to see my ar
 
 ## Propaganda
 You should make a website, it's fun (lying).
+
+![Did you know? When a person dies, the information they have shared on the internet may remain there for years. While social networking accounts are often deleted by relatives or inactivity fail safes, other information is left behind indefinitely. Even now there are a massive number of blogs, emails, comments and photographs that belong to the departed. It is easy to imagine that some of these posts will outlast those alive today and go on to become historical artifacts. It is theorized that in the internet's future more content will belong to the dead than the living.](./img/didyouknow.png)
