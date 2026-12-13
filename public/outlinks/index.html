@@ -2,6 +2,10 @@
 layout: default
 title: Outlinks!
 
+js:
+- "/meta/js/paginate.js"
+- "/outlinks/main.js"
+
 css:
 - "/outlinks/main.css"
 
@@ -20,38 +24,55 @@ extra:
   title: Dwinky
   link: https://en.wikipedia.org/wiki/The_Lego_Movie
   description: Dimension Drifter of all time
+
+why: |
+    Hyperlinks are literally the greatest gift of the web. Being able to view a source instantaneously. Which is why it's such a shame stuff like social media and generative AI has pushed the practice of centralizing information in their platforms. It's the passion of these webmasters that keep the web going. So please stop by and share em if you have the chance :)
 ---
 
-{% if site.outlinks %}
-    {%- assign stars = site.outlinks | where: "pinned", true | sort: 'index' | concat: page.extra -%}
-{% endif %}
-
 <div id="view">
-    {%- for item in stars -%}
-    <div id="{{ item.slug }}">
-        <div>
-            <img src="./img/{{ item.slug }}-thumb.png" alt="" class="view-thumb">
-            <h2>{{ item.title }}</h2>
-            <p>{{ item.description }}</p>
-            
-            {%- if item.iframe -%}
-                <iframe src="{{ item.link }}webgarden" height="250px" width="250px"scrolling="no"></iframe>
-            {%- endif -%}
+    <!-- TODO: redo the modal system for this page -->
+    {% for item in site.outlinks %}
+        <div id="{{ item.slug }}">
+            <div>
+                <img src="{{ item.thumbnail }}" loading="lazy" alt="" class="view-thumb">
+                <h2>{{ item.title }}</h2>
+                
+                <div class="blockquote">
+                    {% if item.description %}
+                        <p>{{ item.description }}</p>
+                    {% else %}
+                        <p>Will add a description l8ter :P</p>
+                    {% endif %}
+                </div>    
+                
 
-            {%- if item.ext -%}
-                <a href="{{ item.link }}" target="_blank"><img src="./img/{{ item.slug }}-button.{{ item.ext }}" alt="{{ item.title }}"></a>
-            {%- else -%}
-                <a href="{{ item.link }}" target="_blank">View More »</a>
-            {%- endif -%}
+                {% assign test = item.content | strip %}
+                {% unless test == "" %}
+                    {{ item.content | markdownify }}
+                {% endunless %}
+                
+                {%- if item.iframe -%}
+                    <iframe src="{{ item.link }}webgarden" height="250px" width="250px"scrolling="no"></iframe>
+                {%- endif -%}
+
+                {%- if item.button -%}
+                    <a href="{{ item.link }}" target="_blank"><img src="{{ item.button }}" alt="{{ item.title }}" loading="lazy"></a>
+                {%- else -%}
+                    <a href="{{ item.link }}" target="_blank">View More »</a>
+                {%- endif -%}
+            </div>
         </div>
-    </div>
-    {%- endfor -%}
+    {% endfor %}
 
     <div id="button-wall" class="overflow">
         <div>
-            <h2>Button Wall</h2>
-            <p>Check out other people's kickass websites :D</p>
-            {%- include outlinks/button-wall.html -%}
+            <h2>Button Wall (<span id="buttons_page_no"></span>/<span id="buttons_page_max"></span>)</h2>
+            <div id="buttons_content"></div>
+            
+            <hr>
+
+            <button id="buttons_prev">← prev</button>
+            <button id="buttons_next">next →</button>
         </div>
     </div>
 
@@ -67,6 +88,13 @@ extra:
             <h2>Fanlistings</h2>
             <p>I just like collecting stamps and buttons</p>
             {%- include outlinks/fanlisting.html -%}
+        </div>
+    </div>
+
+    <div id="why" class="overflow">
+        <div>
+            <h2>Why This Page?</h2>
+            {{ page.why | markdownify }}
         </div>
     </div>
 
@@ -104,7 +132,7 @@ extra:
 
     <div id="misc">
         <div style="text-align: left;">
-            <img src="./../meta/rss/2025-06-19-0.png" alt="" style="object-position: 100%;" class="view-thumb">
+            <img src="/meta/rss/2025-06-19-0.png" alt="" style="object-position: 100%;" class="view-thumb">
             <h2>All My External Links</h2>
             <ul>
                 <li><a href="https://neocities.org/site/stupied" target="_blank">Neocities Profile</a></li>
@@ -139,12 +167,11 @@ extra:
 </div>
 
 <div id="list" class="outline" style="--c:var(--darkest-blue);">
-    <h2>Known Planets</h2>
-    <ul id="planets">
-        {% for item in stars %}
-        <li><a href="#{{ item.slug }}">{{item.title}}</a></li>
-        {% endfor %}
+    <h2>Known Planets (<span id="planets_page_no"></span>/<span id="planets_page_max"></span>)</h2>
+    <ul id="planets_content">
     </ul>
+    <button id="planets_prev">← prev</button>
+    <button id="planets_next">next →</button>
 
     <div>
         <h3>Collections</h3>
@@ -152,6 +179,7 @@ extra:
             <li><a href="#button-wall">Button Wall</a></li>
             <li><a href="#fanlisting">Fan Listings</a></li>
             <li><a href="#webrings">Webrings</a></li>
+            <li><a href="#why">Why though?</a></li>
         </ul>
     </div>
 
@@ -163,17 +191,18 @@ extra:
             <li><a href="#misc">Misc</a></li>
         </ul>
 
-        <a href="./../index.html" style="font-family: var(--display-font);color: var(--gray);">✮ Head Back</a>
+        <a href="/" style="font-family: var(--display-font);color: var(--gray);">✮ Head Back</a>
     </div>
 </div>
 
+<!-- TODO: stars change based on paginate page. show thumbnail on hover on star!!! -->
 <div id="solar-system">
     <div id="y">
         <div id="x">
             <div>
                 <img id="galaxy" src="./img/galaxy.png" alt="">
-                {% for item in stars %}
-                <a href="#{{item.slug}}"><img src="./img/star.png" alt=""></a>
+                {% for i in (1..11) %}
+                    <a href="#" id="star_{{ i }}" class="star"><img src="./img/star.png" alt=""></a>
                 {% endfor %}
             </div>
         </div>
@@ -185,103 +214,3 @@ extra:
         </p>
     </div>
 </div>
-<script defer>
-scrollToTop()
-document.body.setAttribute('onclick', 'closeView()');
-
-const webgarden = [
-    '<iframe src="https://stupied.net/webgardens/v1/index.html" height="250px" width="250px" scrolling="no" loading="lazy"></iframe>',
-    '<iframe src="https://stupied.net/webgarden.html" height="250px" width="250px" scrolling="no" loading="lazy"></iframe>'
-]
-const button = [
-    '<a href="https://stupied.net/" target="_blank"><img src="https://stupied.net/meta/button-v1.png" alt="stupied"></a>',
-    '<a href="https://stupied.net/" target="_blank"><img src="https://stupied.net/meta/button.png" alt="stupied"></a>'
-]
-const link = '<a href="https://stupied.net/" target="_blank">Stupied</a>'
-
-const SELECTED = document.getElementById("solar-system");
-const selectedStyle = getComputedStyle(SELECTED)
-
-speedZoom = 25;
-speedY = 25;
-speedX = 50;
-
-document.onkeydown = function (event) {
-    if (document.activeElement === document.querySelector("body")) {
-        switch (event.keyCode) {
-            case 65: // left
-                changeX(speedX);
-                break;
-            case 87: // up
-                changeY(speedY);
-                break;
-            case 68: // right
-                changeX(-speedX);
-                break;
-            case 83: // down
-                changeY(-speedY);
-                break;
-
-            case 73: // letter i
-                changeScale(speedZoom);
-                break;
-            case 79: // letter o
-                changeScale(-speedZoom);
-                break;
-        }
-    }
-}
-
-onresize = scrollToTop
-
-function changeX(speed) {
-    valueCurrent = parseInt(selectedStyle.getPropertyValue("--x"));
-    valueNew = (valueCurrent + speed) + "deg";
-    SELECTED.style.setProperty('--x', valueNew);
-}
-
-function changeY(speed) {
-    let valueCurrent = parseInt(selectedStyle.getPropertyValue("--y"));
-    let valueNew = (valueCurrent + speed);
-
-    if (valueNew > 70) {
-        valueNew = 70;
-    } else if (valueNew < 30) {
-        valueNew = 30;
-    }
-
-    valueNew = valueNew + "deg"
-    SELECTED.style.setProperty('--y', valueNew);
-}
-
-function changeScale(speed) {
-    valueCurrent = parseInt(selectedStyle.getPropertyValue("--zoom"))
-    valueNew = (valueCurrent + speed)
-
-    if (valueNew > 150) {
-        valueNew = 150
-    } else if (valueNew < 50) {
-        valueNew = 50
-    }
-
-    valueNew = valueNew + "%"
-    SELECTED.style.setProperty('--zoom', valueNew)
-}
-
-function scrollToTop() {
-    document.body.scrollTop = 0;
-    document.documentElement.scrollTop = 0;
-}
-
-const VIEWER = document.getElementById("view");
-function closeView() {
-    if (VIEWER.contains(event.target) === false) {
-        window.location.replace("#");
-    }
-}
-
-function copyText(text) {
-    navigator.clipboard.writeText(text);
-    alert("You have copied the following: \n" + text + "\n\n Kindly paste it on your website");
-}
-</script>
