@@ -3,5 +3,10 @@ title: mouseling
 link: https://mouseling.net/
 description:
 ext: png
-pinned: false
+tags:
+  - indieweb
+  - neocities
+  - art
+  - blog
+date: 2026-12-13T09:30
 ---

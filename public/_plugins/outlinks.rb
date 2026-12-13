@@ -8,7 +8,7 @@ module StupiedOutlinks
             docs.docs.each do |doc|
                 ext = doc.data['ext'] || 'jpg'
                 thumbnail = "#{doc.data['slug']}-thumb.png";
-                button = "#{doc.data['slug']}-button.#{ ext }";
+                button = "#{doc.data['slug']}.#{ ext }";
 
                 raw = File.join(site.source, "/snail/_img", folder, thumbnail)
                 if File.exist?(raw)

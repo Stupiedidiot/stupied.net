@@ -3,5 +3,10 @@ title: breadavota
 link: https://breadavota.cafe/
 description:
 ext: gif
-pinned: false
+tags:
+  - indieweb
+  - comic
+  - art
+  - ocs
+date: 2026-12-13T09:30
 ---

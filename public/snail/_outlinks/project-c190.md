@@ -1,7 +1,11 @@
 ---
 title: Project C190
 link: https://projectc190.net/
-description:
+description: Interesting writings on Computer Science topics
 ext: gif
-pinned: false
+tags:
+  - indieweb
+  - art
+  - blog
+date: 2026-12-13T09:30
 ---

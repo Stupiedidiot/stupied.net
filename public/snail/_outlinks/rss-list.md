@@ -1,7 +1,11 @@
 ---
-title: rss-list
+title: RSS List
 link: https://rss-list.neocities.org
-description:
+description: Directory of Neocities websites with an RSS feed.
 ext: png
-pinned: false
+tags:
+  - indieweb
+  - neocities
+  - listing
+date: 2026-12-13T09:30
 ---

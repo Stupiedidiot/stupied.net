@@ -2,7 +2,7 @@ filters:
   and:
     - file.folder.startsWith("_outlinks")
 formulas:
-  button: image("_img/outlinks/img/" + file.basename + '-button.' + ext)
+  button: image("_img/outlinks/img/" + file.basename + '.' + ext)
   w_desc: if(description, "pinned")
   pin: if(pinned, "PINNED")
   thumbnail: image("_img/outlinks/img/" + file.basename + '-thumb.png')
@@ -13,19 +13,21 @@ views:
       property: formula.pin
       direction: ASC
     order:
-      - index
+      - formula.thumbnail
       - formula.button
       - file.name
       - title
       - description
+      - tags
       - link
-      - formula.thumbnail
-      - pinned
+      - date
     sort:
+      - property: file.name
+        direction: ASC
       - property: index
         direction: ASC
     columnSize:
-      note.index: 70
-      formula.button: 149
+      formula.button: 117
       file.name: 141
+      note.description: 203
     rowHeight: medium

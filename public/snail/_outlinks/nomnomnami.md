@@ -3,5 +3,13 @@ title: nomnomnami
 link: https://nomnomnami.com/
 description:
 ext: gif
-pinned: false
+tags:
+  - indieweb
+  - art
+  - comic
+  - gamedev
+  - mutual
+  - ocs
+  - neocities
+date: 2026-12-13T09:30
 ---

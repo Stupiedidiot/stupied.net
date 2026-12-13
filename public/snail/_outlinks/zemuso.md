@@ -3,5 +3,10 @@ title: Zemu's Archive
 link: https://zemuso.neocities.org
 description:
 ext: gif
-pinned: false
+tags:
+  - indieweb
+  - neocities
+  - art
+  - blog
+date: 2026-12-13T09:30
 ---

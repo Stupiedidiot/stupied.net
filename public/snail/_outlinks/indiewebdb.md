@@ -1,7 +1,11 @@
 ---
-title: sachersketchbook
+title: Indieweb Database
 link: https://petrapixel.neocities.org/indiewebdb/
-description:
+description: Directory of Independently ran websites.
 ext: png
-pinned: false
+tags:
+  - indieweb
+  - webring
+  - neocities
+date: 2026-12-13T09:30
 ---

@@ -1,7 +1,15 @@
 ---
 title: rainieday
 link: https://rainieday.neocities.org
-description:
+description: Beautiful art and animations.
 ext: gif
-pinned: false
+tags:
+  - indieweb
+  - art
+  - animation
+  - mutual
+  - ocs
+  - neocities
+date: 2026-12-13T09:30
 ---
+Their rendering and gore art is literally god tier....!
