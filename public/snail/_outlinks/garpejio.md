@@ -3,6 +3,11 @@ title: Garpejio
 link: https://garpejio.neocities.org
 description: Dapper Birb Fella with a knack for just about anything!
 ext: gif
-pinned: true
-index: 5
+tags:
+  - indieweb
+  - art
+  - comic
+  - mutual
+  - neocities
+date: 2026-12-13T09:30
 ---

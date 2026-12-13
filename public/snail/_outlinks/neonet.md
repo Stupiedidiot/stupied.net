@@ -1,7 +1,11 @@
 ---
 title: neonet
 link: https://dumbiee.neocities.org/webring/art/
-description:
+description: Webring for Indieweb artsits.
 ext: gif
-pinned: false
+tags:
+  - indieweb
+  - webring
+  - neocities
+date: 2026-12-13T09:30
 ---

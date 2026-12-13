@@ -13,7 +13,7 @@
                 <div id="{{ e.Name }} |--|{{ e.date | date: "%D/%M/%Y %H:%M:%S" }}" class="c-comment">
                     {% if e.Image %}
                         <a href="{{ e.Image }}">
-                            <img class="c-img" src="{{ e.Image }}">
+                            <img class="c-img" src="{{ e.Image }}" loading="lazy">
                         </a>
                     {% endif %}
             
