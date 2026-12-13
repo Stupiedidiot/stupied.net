@@ -202,7 +202,14 @@ why: |
             <div>
                 <img id="galaxy" src="./img/galaxy.png" alt="">
                 {% for i in (1..11) %}
-                    <a href="#" id="star_{{ i }}" class="star"><img src="./img/star.png" alt=""></a>
+                    <a href="#" id="star_{{ i }}" class="star">
+                        <div>
+                            <div class="star-img">
+                                <img src="./img/star.png" alt="">
+                            </div>
+                            <span><img src="./img/literalhat-thumb.png" alt=""></span>
+                        </div>
+                    </a>
                 {% endfor %}
             </div>
         </div>

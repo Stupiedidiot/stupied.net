@@ -1,44 +1,48 @@
 const STARS = document.querySelectorAll('.star');
 
-let planets_item = function(data){
-    let item = document.createElement("li");
+init();
 
-    let lnk = document.createElement("a");
-    lnk.textContent = data.title;
-    lnk.href = "#" + data.slug;
-    item.append(lnk);
+async function init(){
+    let data = await Paginate.get_data("./main.json");
+    data = Paginate.shuffle(data);
 
-    return item;
-}
+    let planets_item = function(data){
+        let item = document.createElement("li");
 
-let planets_trigger = function(){
-    let planets = PLANETS.target.content.querySelectorAll('a');
-    for(let i = 0; i < planets.length; i++){
-        console.log(STARS[i]);
-        console.log(planets[i]);
-        STARS[i].href = planets[i].href;
+        let lnk = document.createElement("a");
+        lnk.textContent = data.title;
+        lnk.dataset.img = data.thumbnail;
+        lnk.href = "#" + data.slug;
+        item.append(lnk);
+
+        return item;
     }
+
+    let planets_trigger = function(instance){
+        let planets = instance.target.content.querySelectorAll('a');
+        for(let i = 0; i < planets.length; i++){
+            STARS[i].href = planets[i].href;
+            STARS[i].querySelector('span > img').src = planets[i].dataset.img;
+        }
+    }
+    const PLANETS = new Paginate("planets", data, 11, planets_item, planets_trigger);
+
+    let buttons_item = function(data){
+        if(!data.button) return null;
+        let item = document.createElement("a");
+        item.title = data.title;
+        item.href = data.url;
+
+        let img = document.createElement("img");
+        img.src = data.button;
+        item.append(img);
+        
+        return item;
+    }
+
+    data = data.filter((e) => e.button);
+    const BUTTONS = new Paginate("buttons", data, 24, buttons_item);
 }
-const PLANETS = new Paginate("planets", "./main.json", 11, planets_item, planets_trigger);
-
-let buttons_item = function(data){
-    if(!data.button) return null;
-    let item = document.createElement("a");
-    item.title = data.title;
-    item.href = data.url;
-
-    let img = document.createElement("img");
-    img.src = data.button;
-    item.append(img);
-    
-    return item;
-}
-const BUTTONS = new Paginate("buttons", "./main.json", 24, buttons_item);
-
-
-// console.log(STARS)
-// console.log()
-
 
 // TODO: Should clean this up lol ===================================
 scrollToTop()

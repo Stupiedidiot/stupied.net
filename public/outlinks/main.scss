@@ -138,12 +138,6 @@ h2 {
 .star {
     --c: var(--darker-blue);
     --w: 3px;
-    filter:
-        drop-shadow(var(--w)0 0 var(--c))
-        drop-shadow(calc(var(--w) * -1) 0 0 var(--c))
-        drop-shadow(0 var(--w)0 var(--c))
-        drop-shadow(0 calc(var(--w) * -1) 0 var(--c));
-
     --top: 0;
     --left: 0;
     top: var(--top);
@@ -152,15 +146,50 @@ h2 {
 
     --width: 12%;
     width: var(--width);
-    animation: infinite linear idle 30s;
 
-    &:hover {
-        --c: var(--orange);
+    // &:hover {
+    //     --c: var(--orange);
+    // }
+    
+    > div {
+        position: relative;
+
+        span {
+            display: none;
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translateX(-50%) translateY(-50%) scale(300%);
+
+            img {
+                width: 100%;
+                border-radius: 50%;
+                border: 2px solid var(--darker-blue);
+            }
+        }
+
+        &:hover span {
+            display: block;
+        }
+
+        &:hover .star-img {
+            opacity: 0;
+        }
     }
 
-    & img {
-        width: 100%;
-        animation: infinite flicker 3s;
+    &-img {
+        filter:
+        drop-shadow(var(--w)0 0 var(--c))
+        drop-shadow(calc(var(--w) * -1) 0 0 var(--c))
+        drop-shadow(0 var(--w)0 var(--c))
+        drop-shadow(0 calc(var(--w) * -1) 0 var(--c));
+
+        animation: infinite linear idle 30s;
+
+        > img {
+            width: 100%;
+            animation: infinite flicker 3s;
+        }
     }
 }
 
