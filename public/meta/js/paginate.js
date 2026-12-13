@@ -1,25 +1,21 @@
 // javascript is so weird you guys
 class Paginate {
-    constructor(target_name, data_url, max_per_page, create, trigger){
-        this.data;
+    constructor(target_name, data, max_per_page, create, trigger){
+        this.data = data;
         this.max_per_page = max_per_page;
         this.current = 0;
         this.create = create;
 
-        if(trigger){
-            this.trigger = trigger;
-        } else {
-            this.trigger = ()=>{};
-        }
+        this.trigger = trigger || (() => {});
 
         if(document.readyState === "loading"){
-            document.addEventListener("DOMContentLoaded", this.init(target_name, data_url));
+            document.addEventListener("DOMContentLoaded", ()=>{this.init(target_name)});
         } else {
-            this.init(target_name, data_url);
+            this.init(target_name);
         }
     }
 
-    init(target_name, data_url){
+    async init(target_name){
         this.target = {
             "page_no": document.getElementById(target_name + "_page_no"),
             "page_max": document.getElementById(target_name + "_page_max"),
@@ -28,21 +24,34 @@ class Paginate {
             "prev": document.getElementById(target_name + "_prev")
         }
 
-        // TODO: check it data_url is a string or an array. Randomize the link order!
-        fetch(data_url)
-        .then((response) => response.json())
-        .then((data) => {
-            this.data = data;
-            this.max = Math.ceil(data.length / this.max_per_page);
+        if(typeof this.data === "string"){
+            this.data = await Paginate.get_data(this.data);
+        }
 
-            this.target.page_max.textContent = this.max;
-            
-            this.switch_page(this.current);
+        this.max = Math.ceil(this.data.length / this.max_per_page);
 
-            this.target.prev.addEventListener("click", () => this.switch_page(this.current - 1));
-            this.target.next.addEventListener("click", () => this.switch_page(this.current + 1));
+        this.target.page_max.textContent = this.max;
+        
+        this.switch_page(this.current);
 
-        })
+        this.target.prev.addEventListener("click", () => this.switch_page(this.current - 1));
+        this.target.next.addEventListener("click", () => this.switch_page(this.current + 1));
+    }
+
+    static async get_data(url){
+        const response = await fetch(url + "?v=" + new Date());
+        return await response.json();
+    }
+
+    static shuffle(data){
+        for(let i = data.length - 1; i > 0; i--){
+            let j = Math.floor(Math.random() * (i + 1));
+            let t = data[i];
+            data[i] = data[j];
+            data[j] = t;
+        }
+
+        return data;
     }
 
     switch_page(page){
@@ -58,10 +67,10 @@ class Paginate {
             }
         }
 
-        this.trigger();
         this.current = page;
+        this.trigger(this);
 
         this.target.prev.disabled = (this.current === 0);
-        this.target.next.disabled = (this.current + 1 === this.max);
+        this.target.next.disabled = (this.current + 1 >= this.max);
     }
 }

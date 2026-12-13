@@ -13,7 +13,7 @@ layout: none
             "date": {{ item.date | jsonify }},
             "slug": {{ item.slug | jsonify }},
             "title": {{ item.title | jsonify }},
-            "url" : {{ item.url | jsonify }}
+            "url" : {{ item.link | jsonify }}
             
             {% if item.description %}
                 ,"description": {{ item.description | jsonify }}
