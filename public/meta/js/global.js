@@ -52,6 +52,10 @@ function themeSwapGiscus(theme) {
     },
     'https://giscus.app'
   );
+
+  document.addEventListener('DOMContentLoaded', ()=>{
+    document.querySelector('script[src="https://giscus.app/client.js"]')?.setAttribute('data-theme', theme);
+  })
 }
 
 var STICKY_CLIKED;
