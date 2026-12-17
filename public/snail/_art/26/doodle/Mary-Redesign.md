@@ -1,7 +1,7 @@
 ---
 ext: jpg
 date: 2026-09-27T16:31
-alt:
+alt: A digital drawing of Mary Day.
 tags:
   - digital
   - ocs

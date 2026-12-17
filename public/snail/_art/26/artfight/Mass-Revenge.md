@@ -1,7 +1,7 @@
 ---
 ext: jpg
 date: 2026-07-16T09:29
-alt:
+alt: Mass Artfight Attack featureing headshots of different characters.
 tags:
   - digital
 ---

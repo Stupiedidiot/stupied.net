@@ -2,7 +2,7 @@
 ext: jpg
 date: 2026-10-20T21:54
 title: Kamo Na Lang Pag-Verify
-alt:
+alt: Digital drawings of Juan Dela Cruz. One with him saying "Kamo na lang pag-verify". The other of him walking with his sling bag and  test papers.
 extra:
   - 26/doodle/Contemplating.jpg
 tags:

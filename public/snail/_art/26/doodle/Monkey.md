@@ -1,7 +1,7 @@
 ---
 ext: png
 date: 2026-06-21T07:00
-alt:
+alt: A digital doodle of Monke.
 tags:
   - digital
 ---

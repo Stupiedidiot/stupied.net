@@ -6,5 +6,6 @@ tags:
   - digital
   - fanart
   - southpark
+alt: A digital illustration of Stan Marsh sat on a log and sadly looking at his reflection Stark Pond.
 ---
 
