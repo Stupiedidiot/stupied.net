@@ -3,7 +3,7 @@ layout: none
 ---
 const WARNED = localStorage.getItem("warned");
 const THEME_VER = "theme_v2";
-const THEME = localStorage.getItem(THEME_VER);
+var THEME = localStorage.getItem(THEME_VER);
 
 if (THEME) {
   themeSwap(THEME);
@@ -28,13 +28,18 @@ if (
 
 // light+light
 function themeSwap(theme) {
-  let [name, giscus] = theme.split("+"); 
+  let [name, giscus] = themeSplit(); 
   document.querySelector('html').dataset.stupiedTheme = name;
   themeSwapGiscus(giscus);
 }
 
+function themeSplit(){
+  return THEME.split("+");
+}
+
 function themeSet(theme) {
   localStorage.setItem(THEME_VER, theme);
+  THEME = theme;
   themeSwap(theme);
 }
 
@@ -52,10 +57,6 @@ function themeSwapGiscus(theme) {
     },
     'https://giscus.app'
   );
-
-  document.addEventListener('DOMContentLoaded', ()=>{
-    document.querySelector('script[src="https://giscus.app/client.js"]')?.setAttribute('data-theme', theme);
-  })
 }
 
 var STICKY_CLIKED;
