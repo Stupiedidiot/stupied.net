@@ -105,7 +105,7 @@
 
 %outline {
   --c: white;
-  --w: 2px;
+  --w: 0.2rem;
   filter:
   drop-shadow(var(--w)0 0 var(--c))
   drop-shadow(calc(var(--w) * -1) 0 0 var(--c))
@@ -235,20 +235,32 @@ hr.hide {
     text-decoration:none;
     position:relative;
 
-    & > span {
-        color: #000;
+    & > span, & &-target {
         display:none;
-        background: #fff;
-        outline: 1px solid #000;
-        padding: 0.3rem;
+        position: absolute;
+        transform: translateX(-50%) translateY(-50%);
+        top: 50%;
+        left: 50%;
+
+        color: black;
+        background: white;
+        border: 3px solid var(--color-accent);
+        outline: 1px solid black;
+        border-radius: 5rem;
+        padding: 0.8rem;
+
         z-index: 100;
     }
 
-    &:hover > span {
-        display:block;
-        position:fixed;
-        overflow:hidden;
-        z-index: 1000;
+    &:hover > span, &:hover &-target {
+        display: block;
+
+        &.w-js {
+            transform: none;
+            position: fixed;
+            overflow: hidden;
+            z-index: 100;    
+        }
     }
 }
 
@@ -741,6 +753,35 @@ details.border {
 .border-accent {
     @extend %border;
     border-color: $border_color;
+}
+
+.modal {
+    position: fixed;
+    overflow: auto;
+    background-color: rgba(0, 0, 0, 0.8);
+    width: 100vw;
+    height: 100vh;
+    top: 0;
+    left: 0;
+    transition: 0.2s opacity;
+    z-index: 3;
+    opacity: 1;
+
+    &.close {
+        opacity: 0;
+        pointer-events: none;
+    }
+
+    &-content {
+        margin: 1rem auto;
+        max-width: 800px;
+        background-color: var(--color-body);
+    }
+
+    &-head {
+        display: grid;
+        grid-template-columns: 1fr auto;
+    }
 }
 
 .character {

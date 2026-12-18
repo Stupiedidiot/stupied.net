@@ -1,14 +1,15 @@
 ---
 layout: page
 css:
-- /meta/css/index.css
+- /meta/css/splash/index.css
 
 js:
+- /meta/js/tooltip.js
 - /meta/js/lightbox.js
 ---
 
 <header class="padded">
-    {%- include splash.html -%}
+    {% include splash/index.html %}
 </header>
 
 {%- assign FEED = site.posts | concat: site.art | sort: 'date' | reverse -%}
@@ -34,7 +35,8 @@ js:
 
     <div class="padded border-dashed-top border-gray">
         <h2><span class="icon-news-paper"></span> Recently Uploaded</h2>
-        {% include widget/post-feed.liquid data=FEED limit=3 %}
+        {%- assign YAY = FEED | where_exp: "item", "item.pinned != true" -%}
+        {% include widget/post-feed.liquid data=YAY limit=3 %}
     </div>
     <ul class="sub border-accent border-dashed-top">
         <li>

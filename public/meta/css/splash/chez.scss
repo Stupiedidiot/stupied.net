@@ -1,0 +1,101 @@
+---
+layout: none
+---
+
+#picnic {
+    --outline-color: #deb072; 
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+
+    &_content {
+        user-select: none;
+        background-image: url(/chez/img/blanket.webp);
+        background-size: 100% auto;
+        position: relative;
+        aspect-ratio: 5/4;
+        
+        width: 98%;
+        max-width: 1080px;
+
+        img {
+            display: block;
+            max-width: 100%;
+        }
+
+        > img {
+            position: absolute;
+        }
+    }
+
+    &_doll {
+        width: 72%;
+        left: 6%;
+        top: 0;
+    }
+
+    &_basket {
+        width: 22%;
+        left: 12%;
+        top: 39%;
+    }
+
+    &_fruits {
+        width: 17%;
+        left: 22%;
+        top: 69%;
+    }
+
+    &_cd {
+        width: 18%;
+        left: 36%;
+        top: 38%;
+    }
+
+    &_book {
+        width: 30%;
+        left: 58%;
+        top: 39%;
+    }
+
+    &_sandwich {
+        width: 21%;
+        left: 39%;
+        top: 56%;
+    }
+
+    &_juice {
+        width: 8%;
+        left: 62%;
+        top: 67%;
+    }
+
+    &_photos {
+        width: 18%;
+        left: 71%;
+        top: 59%;
+    }
+
+    &_domain {
+        width: 36%;
+        left: 63%;
+        top: 75%;
+    }
+}
+
+.picnic {
+    &-link {
+        display: block;
+        position: absolute;
+        transition: 0.2s;
+
+        > div {
+            position: relative;
+        }
+
+        img {
+            transition: 0.2s;
+        }
+    }
+}

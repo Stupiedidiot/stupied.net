@@ -1,4 +1,5 @@
 var tooltips = document.querySelectorAll('.tooltip span');
+tooltips.forEach(e => { e.classList.add('w-js') });
 
 window.onmousemove = function (e) {
     var x = (e.clientX + 20) + 'px',
