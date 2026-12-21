@@ -66,6 +66,10 @@ commission:
     icon: home
     link: /commission/
 
+  - title: YCH 
+    icon: grin
+    link: https://ych.stupied.net/
+
   - title: Archive 
     icon: inbox-full
     link: /commission/archive

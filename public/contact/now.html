@@ -1,0 +1,11 @@
+---
+layout: page
+title: Redirecting you to Contact Form
+---
+<article class="padded">
+    <script>
+        window.location.href = {{ site.contact | jsonify }};
+    </script>
+    <h1>{{ page.title }}</h1>
+    <p>If it isn't working, click <a href="{{ site.contact }}">here</a></p>
+</article>
