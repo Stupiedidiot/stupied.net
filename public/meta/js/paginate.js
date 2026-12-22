@@ -1,6 +1,7 @@
 // javascript is so weird you guys
 class Paginate {
-    constructor(target_name, data, max_per_page, create, trigger){
+    constructor(name, data, max_per_page, create, trigger){
+        this.name = name + "_paginate";
         this.data = data;
         this.max_per_page = max_per_page;
         this.current = 0;
@@ -9,19 +10,19 @@ class Paginate {
         this.trigger = trigger || (() => {});
 
         if(document.readyState === "loading"){
-            document.addEventListener("DOMContentLoaded", ()=>{this.init(target_name)});
+            document.addEventListener("DOMContentLoaded", ()=>{this.init()});
         } else {
-            this.init(target_name);
+            this.init();
         }
     }
 
-    async init(target_name){
+    async init(){
         this.target = {
-            "page_no": document.getElementById(target_name + "_page_no"),
-            "page_max": document.getElementById(target_name + "_page_max"),
-            "content": document.getElementById(target_name + "_content"),
-            "next": document.getElementById(target_name + "_next"),
-            "prev": document.getElementById(target_name + "_prev")
+            "page_no": document.getElementById(this.name + "_page_no"),
+            "page_max": document.getElementById(this.name + "_page_max"),
+            "content": document.getElementById(this.name + "_content"),
+            "next": document.getElementById(this.name + "_next"),
+            "prev": document.getElementById(this.name + "_prev")
         }
 
         if(typeof this.data === "string"){
@@ -30,7 +31,9 @@ class Paginate {
 
         this.max = Math.ceil(this.data.length / this.max_per_page);
 
-        this.target.page_max.textContent = this.max;
+        if(this.target.page_max) {
+            this.target.page_max.textContent = this.max;
+        }
         
         this.switch_page(this.current);
 
@@ -55,10 +58,14 @@ class Paginate {
     }
 
     switch_page(page){
-        this.target.page_no.textContent = page + 1;
+        if(! this.target.content) return;
         let start = page * this.max_per_page;       
         let end = Math.min(start + this.max_per_page, this.data.length);
         
+        if(this.target.page_no) {
+            this.target.page_no.textContent = page + 1;
+        }
+
         this.target.content.textContent = "";
         for(let i = start; i < end; i++){
             let item = this.create(this.data[i]);

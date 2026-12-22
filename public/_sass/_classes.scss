@@ -566,7 +566,6 @@ hr.hide {
 .content {
     @extend %padded;
     overflow: hidden;
-    min-height: 100vh;
     min-width: 0;
 
     h2 {
@@ -804,5 +803,36 @@ details.border {
     }
 
     &-actions {
+    }
+}
+
+// modal ==============================================
+
+.modal {
+    position: fixed;
+    overflow: auto;
+    background-color: rgba(0, 0, 0, 0.8);
+    width: 100vw;
+    height: 100vh;
+    top: 0;
+    left: 0;
+    transition: 0.2s opacity;
+    z-index: 3;
+    opacity: 1;
+
+    &.close {
+        opacity: 0;
+        pointer-events: none;
+    }
+
+    &-content {
+        margin: 1rem auto;
+        max-width: 800px;
+        background-color: var(--color-body);
+    }
+
+    &-head {
+        display: grid;
+        grid-template-columns: 1fr auto;
     }
 }
