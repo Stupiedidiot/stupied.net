@@ -1,7 +1,11 @@
+// TODO: make function for keyboard navigation. 
+
 class Modal {
-    constructor(name, modal, targets){
+    constructor(name, modal, targets, trigger){
         this.name = name + "_modal";
         this.targets = targets;
+
+        this.trigger = trigger || (() => {});
         
         this.thyself = document.createElement("div");
         this.thyself.id = this.name;
@@ -9,7 +13,7 @@ class Modal {
         if(typeof modal === "string"){
             this.thyself.innerHTML = modal;
         } else {
-            this.thyself.append(modal);
+            this.thyself.append(modal); 
         }
 
         if(document.readyState === "loading"){
@@ -23,17 +27,28 @@ class Modal {
         document.body.append(this.thyself);
 
         this.close_btn = document.getElementById(this.name + "_close");
-        this.close_btn.addEventListener("onclick", ()=>{this. close()});
+        this.close_btn.addEventListener("click", ()=>{ this.close() } );
         
-        if(typeof this.targets === "string"){
-            this.targets = document.querySelectorAll(this.targets);
-        }
-        this.targets.forEach(e => {
-            e.addEventListener("click", ()=>{this.open()});
-        });
+        this.setOpenButtons(this.targets);
     }
 
-    open() {
+    getOpenButtons() {
+        return this.targets;
+    }
+
+    setOpenButtons(targets) {
+        if(!targets) return;
+        if(typeof targets === "string"){
+            targets = document.querySelectorAll(targets);
+        }
+        this.targets.forEach(e => {
+            e.addEventListener("click", ()=>{ this.open(this) } );
+        });
+        this.targets = targets;
+    }
+
+    open(e) {
+        this.trigger(e);
         this.thyself.classList.remove("close");
     }
     

@@ -8,6 +8,7 @@ layout: none
             "thumbnail": {{ item.thumbnail | jsonify }},
             {% if item.button %}
                 "button": {{ item.button | jsonify }},
+                "dime": "TODO: set up button dimension so that the button wall can be a justified gallery",
             {% endif %}
 
             "date": {{ item.date | jsonify }},

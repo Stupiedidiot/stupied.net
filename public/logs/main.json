@@ -27,7 +27,7 @@ layout: none
 
                                 {% assign test = day.content | strip %}
                                 {% if test != ""  %}
-                                    ,"txt": {{ day.content | jsonify }}
+                                    ,"txt": {{ test | jsonify }}
                                 {% endif %}
                             }
                             {%- unless forloop.last -%},{%- endunless -%}

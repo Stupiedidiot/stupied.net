@@ -450,6 +450,10 @@ hr.hide {
         padding: $p;
     }
 
+    li:has(button:disabled) {
+        filter: grayscale(100%);
+    }
+
 }
 
 .tabs {

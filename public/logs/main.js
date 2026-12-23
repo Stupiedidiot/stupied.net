@@ -9,11 +9,6 @@ const TARGET_NEXT = document.getElementById("nextprev_next");
 const TARGET_PREV = document.getElementById("nextprev_prev");
 const TARGET_CURR = document.getElementById("nextprev_curr");
 
-const TARGET_TEXT = document.getElementById("view_target");
-const TARGET_HEAD = document.getElementById("view_target_head");
-const TARGET_NEXT_SUB = document.getElementById("nextprev_next_sub");
-const TARGET_PREV_SUB = document.getElementById("nextprev_prev_sub");
-
 var year;
 var month;
 var ctr = 0;
@@ -59,46 +54,96 @@ for (let i = 1; i <= DATE_SELECTED.getDate(); i++) {
     add_to_cal(el);
 }
 
-if (ctr % 7 !== 0){
+if (ctr % 7 !== 0) {
     add_spacing(7 - (ctr % 7));
 }
 
-fetch("main.json")
-    .then((response) => response.json())
-    .then((data) => {
+init();
 
-        var link = document.createElement('button');
-        link.className = 'calendar-link';
-        link.role = 'button';
+async function init() {
+    let data = await fetch("main.json?v=" + new Date());
+    data = await data.json(); 
 
-        let idx = 0;
 
-        if (data[year] && data[year][month]){
-            days = data[year][month];
-            for(const day of days){
-                let tar = document.getElementById("day-" + day.day);
+    var link = document.createElement('button');
+    link.className = 'calendar-link';
+    link.role = 'button';
+
+    let idx = 0;
+    let micro_data = [];
+    let micro_btns = [];
+
+    if (data[year] && data[year][month]){
+        days = data[year][month];
+        for(const day of days){
+            let tar = document.getElementById("day-" + day.day);
+            
+            if(day.txt){
+                tar.dataset.index = idx++;
+                tar.append(link.cloneNode(true));
+                micro_btns.push(tar);
                 
-                if(day.txt){
-                    let el = link.cloneNode(true);
-                    el.setAttribute('onclick', 'viewDay(' + (idx++) + '); toggleModal();');
-                    el.dataset.txt = day.txt;
-                    el.dataset.day = months[month] + " " + day.day + ", "+ year;
-                    tar.append(el);
-                }
+                day.day_txt = months[month] + " " + day.day + ", " + year;
+                micro_data.push(day);
+            }
 
-                for (let i = 0; i < categories.length; i++) {
-                    let el = document.createElement('div');
-                    el.className = "yay";
-                    if(day[categories[i]]){
-                        el.classList.add(categories[i]);
-                    }
-                    tar.append(el);
+            for (let i = 0; i < categories.length; i++) {
+                let el = document.createElement("div");
+                el.className = "yay";
+                if(day[categories[i]]){
+                    el.classList.add(categories[i]);
                 }
+                tar.append(el);
             }
         }
-        micro = TARGET.querySelectorAll("[data-txt]");
     }
-)
+
+    let p = document.createElement("div");
+    p.classList.add("modal-content");
+    p.id = "logs_modal";
+    p.innerHTML = `
+        <div class="modal-head padded border-dashed-bottom">
+            <div id="logs_paginate_head" class="h3"></div>
+            <button id="logs_modal_close" role="button" title="Close Popup">
+            <span class="icon-close-outline"></span>
+            </button>
+        </div>
+
+        <div id="logs_paginate_content" class="padded content"></div>
+
+        <ul class="sub border-top border-accent">
+            <li>
+                <button id="logs_paginate_prev" title="View Previous">
+                    <span class="icon-arrow-thin-left"></span>
+                    <span>Prev</span>
+                </button>
+            </li>
+
+            <li>    
+                <button id="logs_paginate_next" title="View Next">
+                    <span>Next</span>
+                    <span class="icon-arrow-thin-right"></span>
+                </button>
+            </li>
+        </ul>
+    `;
+
+    const MODAL = new Modal("logs", p, micro_btns);
+
+    let micro_view = function(data){
+        let item = document.createElement("div");
+        item.innerHTML = data.txt;
+        document.getElementById("logs_paginate_head").textContent = data.day_txt;
+        return item;
+    }
+
+    const PAGINATE = new Paginate("logs", micro_data, 1, micro_view);
+    micro_btns.forEach(e => {
+        e.addEventListener("click", ()=>{
+            PAGINATE.switch_page(parseInt(e.dataset.index));
+        });
+    });
+}
 
 // FUNCTIONS
 function add_spacing(n){
@@ -111,37 +156,4 @@ function add_spacing(n){
 function add_to_cal(el){
     TARGET.append(el);
     ctr++;
-}
-
-function viewDay(i) {
-    let self = micro[i];
-    TARGET_HEAD.textContent = self.dataset.day;
-    TARGET_TEXT.innerHTML = self.dataset.txt;
-
-    let next = (i + 1) % micro.length;
-    let prev = ((i - 1 + micro.length)) % micro.length;
-    TARGET_NEXT_SUB.setAttribute('onclick', 'viewDay(' + next + ')');
-    TARGET_PREV_SUB.setAttribute('onclick', 'viewDay(' + prev + ')');
-}
-
-const MODAL = document.querySelector('.modal');
-function toggleModal(){
-    MODAL.classList.toggle('close');
-}
-
-// NAVIGATION
-document.onkeydown = function (event) {
-  if (!MODAL.classList.contains('close')) {
-    switch (event.keyCode) {
-      case 37:
-        TARGET_PREV_SUB.click()
-        break;
-      case 39:
-        TARGET_NEXT_SUB.click()
-        break;
-      case 27:
-        toggleModal()
-        break;
-    }
-  }
 }
