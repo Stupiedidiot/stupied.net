@@ -1,0 +1,21 @@
+---
+layout: none
+---
+███████╗████████╗██╗   ██╗██████╗ ██╗███████╗██████╗    ███╗   ██╗███████╗████████╗
+██╔════╝╚══██╔══╝██║   ██║██╔══██╗██║██╔════╝██╔══██╗   ████╗  ██║██╔════╝╚══██╔══╝
+███████╗   ██║   ██║   ██║██████╔╝██║█████╗  ██║  ██║   ██╔██╗ ██║█████╗     ██║   
+╚════██║   ██║   ██║   ██║██╔═══╝ ██║██╔══╝  ██║  ██║   ██║╚██╗██║██╔══╝     ██║   
+███████║   ██║   ╚██████╔╝██║     ██║███████╗██████╔╝██╗██║ ╚████║███████╗   ██║   
+╚══════╝   ╚═╝    ╚═════╝ ╚═╝     ╚═╝╚══════╝╚═════╝ ╚═╝╚═╝  ╚═══╝╚══════╝   ╚═╝   
+
+During the golden age of Disney, animating was as seen as a job only men are capable of doing. Women with similar talent were exclusively assigned to the Paint and Ink Department. This was because this job required a delicate and steady hand that is, supposedly, the only thing women can excel at. They had to trace over the sketches on celluloid sheets with fine tip brushes. Each line is carefully done as to not detour from the animators' vision. Adding in color also required a lot of technique. They would plop in blobs of paint as to minimize the brush strokes visible. They literally invented, produced, and catalogued their own paint because the store bought ones had inconsistent shades and cracked too easily. All of these were integral parts of these films' creation but almost none of these women were properly credited. I think about them often and realize how lucky I am to be born in a generation where my work can be recognized and celebrated.
+
+One day, this website will be all that's left of me.
+
+➽──────────────────────────────────────────────────────────────────────────────❥
+
+Webmaster: Stupied
+Contact: {{ "/contact/" | absolute_url }}
+Location: Da Philippines!!
+
+Last update: {{ site.time | date: "%Y/%m/%d" }}
