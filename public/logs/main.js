@@ -128,7 +128,11 @@ async function init() {
         </ul>
     `;
 
-    const MODAL = new Modal("logs", p, micro_btns);
+    const MODAL = new Modal({
+        "name": "logs",
+        "data": p,
+        "targets": micro_btns
+    });
 
     let micro_view = function(data){
         let item = document.createElement("div");
@@ -137,7 +141,11 @@ async function init() {
         return item;
     }
 
-    const PAGINATE = new Paginate("logs", micro_data, 1, micro_view);
+    const PAGINATE = new Paginate({
+        "name": "logs",
+        "data": micro_data,
+        "create": micro_view
+    });
     micro_btns.forEach(e => {
         e.addEventListener("click", ()=>{
             PAGINATE.switch_page(parseInt(e.dataset.index));

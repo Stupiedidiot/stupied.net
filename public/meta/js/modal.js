@@ -1,11 +1,16 @@
 // TODO: make function for keyboard navigation. 
 
 class Modal {
-    constructor(name, modal, targets, trigger){
+    constructor({
+        name = "unnamed",
+        modal = "",
+        targets = [],
+        trigger = () => {}
+    }){
         this.name = name + "_modal";
         this.targets = targets;
 
-        this.trigger = trigger || (() => {});
+        this.trigger = trigger;
         
         this.thyself = document.createElement("div");
         this.thyself.id = this.name;

@@ -1,18 +1,26 @@
 // javascript is so weird you guys
 class Paginate {
-    constructor(name, data, max_per_page, create, trigger){
+    constructor({
+        name = "unnamed",
+        data = [],
+        per_page = 1,
+        parameter = "p",
+        create = ()=>{},
+        trigger = () => {},
+    }){
         this.name = name + "_paginate";
         this.data = data;
-        this.max_per_page = max_per_page;
+        this.per_page = per_page;
         this.create = create;
         this.url = new URL(window.location.href);
+        this.parameter = parameter;
 
-        this.current = parseInt(this.url.searchParams.get('p'));
+        this.current = parseInt(this.url.searchParams.get(this.parameter));
         if(!this.current){
             this.current = 0;
         }
 
-        this.trigger = trigger || (() => {});
+        this.trigger = trigger;
 
         if(document.readyState === "loading"){
             document.addEventListener("DOMContentLoaded", ()=>{this.init()});
@@ -34,7 +42,7 @@ class Paginate {
             this.data = await Paginate.get_data(this.data);
         }
 
-        this.max = Math.ceil(this.data.length / this.max_per_page);
+        this.max = Math.ceil(this.data.length / this.per_page);
 
         if(this.target.page_max) {
             this.target.page_max.textContent = this.max;
@@ -65,8 +73,8 @@ class Paginate {
     switch_page(page){
         if(! this.target.content) return;
         if(page >= this.max){ page = this.max - 1}
-        let start = page * this.max_per_page;       
-        let end = Math.min(start + this.max_per_page, this.data.length);
+        let start = page * this.per_page;       
+        let end = Math.min(start + this.per_page, this.data.length);
         
         if(this.target.page_no) {
             this.target.page_no.textContent = page + 1;
@@ -86,7 +94,7 @@ class Paginate {
         this.target.prev.disabled = (this.current === 0);
         this.target.next.disabled = (this.current + 1 >= this.max);
         
-        this.url.searchParams.set('p', page);
+        this.url.searchParams.set(this.parameter, page);
         window.history.replaceState({}, '', this.url);
     }
 }

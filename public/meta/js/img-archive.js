@@ -74,7 +74,13 @@ async function start() {
     data = sortEm(data);
   }
 
-  const ARCHIVE = new Paginate("archive", data, 32, archive_item, jump_up);
+  const ARCHIVE = new Paginate({
+    "name": "archive",
+    "data": data,
+    "per_page": 32,
+    "create": archive_item,
+    "trigger": jump_up
+  });
 }
 
 function getChecked(value) {

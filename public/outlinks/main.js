@@ -21,11 +21,17 @@ async function init(){
     let planets_trigger = function(instance){
         let planets = instance.target.content.querySelectorAll('a');
         for(let i = 0; i < planets.length; i++){
-            STARS[i].href = planets[i].href;
+            STARS[i].href = planets[i].getAttribute('href');
             STARS[i].querySelector('span > img').src = planets[i].dataset.img;
         }
     }
-    const PLANETS = new Paginate("planets", data, 11, planets_item, planets_trigger);
+    const PLANETS = new Paginate({
+        "name": "planets",
+        "data": data,
+        "per_page": 11,
+        "create": planets_item,
+        "trigger": planets_trigger
+    });
 
     let buttons_item = function(data){
         if(!data.button) return null;
@@ -41,7 +47,12 @@ async function init(){
     }
 
     data = data.filter((e) => e.button);
-    const BUTTONS = new Paginate("buttons", data, 24, buttons_item);
+    const BUTTONS = new Paginate({
+        "name": "buttons",
+        "data": data,
+        "per_page": 24,
+        "create": buttons_item
+    });
 }
 
 // TODO: Should clean this up lol ===================================
