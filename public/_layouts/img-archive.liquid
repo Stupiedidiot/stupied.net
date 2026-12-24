@@ -1,6 +1,7 @@
 ---
 layout: page
 js:
+  - /meta/js/paginate.js
   - /meta/js/img-archive.js
 ---
 
@@ -13,8 +14,9 @@ js:
             {% if page.w_search %}
                 {% include widget/search.html cat=page.collection %}
             {% endif %}
-            <h1>Art Archive (<span id="archive_counter" class="clr-accent-dk">0</span>/<span id="archive_max"></span>)</h1>
-            <div id="archive_filter" class="art-archive-filter hidden" style="margin-bottom: 1rem;">
+            <h1>Art Archive (<span id="archive_paginate_page_no" class="clr-accent-dk">0</span>/<span id="archive_paginate_page_max"></span>)</h1>
+
+            <div id="archive_filter" class="art-archive-filter hidden" data-col="{{ page.collection }}" style="margin-bottom: 1rem;">
                 <div>Filtering Tags:</div>
             </div>
             
@@ -23,25 +25,21 @@ js:
                 <p>Hello, this archive requires Javascript to work!</p>
             </noscript>
 
-            <div id="archive_target" class="art-archive justified-gallery w-space" data-col="{{ page.collection }}"></div>
+            <div id="archive_paginate_content" class="art-archive justified-gallery w-space"></div>
         </article>
 
         <ul id="archive_buttons" class="sub border-accent border-top">
-            <li class="white">
-                <button title="Toggle View" onclick="toggleView()">
-                    <span>Toggle View</span>
-                </button>
-            </li>
-            
-            <li class="archive-button">
-                <button title="Show 32 More Artworks" onclick="showEm(32)">
-                    <span>[32] Load More</span>
+            <li>
+                <button id="archive_paginate_prev" title="View Previous">
+                    <span class="icon-arrow-thin-left"></span>
+                    <span>Prev</span>
                 </button>
             </li>
 
-            <li class="archive-button">
-                <button title="Show All Artworks" onclick="showEm()">
-                    <span>Everything!</span>
+            <li>    
+                <button id="archive_paginate_next" title="View Next">
+                    <span>Next</span>
+                    <span class="icon-arrow-thin-right"></span>
                 </button>
             </li>
         </ul>

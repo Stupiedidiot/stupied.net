@@ -4,8 +4,13 @@ class Paginate {
         this.name = name + "_paginate";
         this.data = data;
         this.max_per_page = max_per_page;
-        this.current = 0;
         this.create = create;
+        this.url = new URL(window.location.href);
+
+        this.current = parseInt(this.url.searchParams.get('p'));
+        if(!this.current){
+            this.current = 0;
+        }
 
         this.trigger = trigger || (() => {});
 
@@ -59,6 +64,7 @@ class Paginate {
 
     switch_page(page){
         if(! this.target.content) return;
+        if(page >= this.max){ page = this.max - 1}
         let start = page * this.max_per_page;       
         let end = Math.min(start + this.max_per_page, this.data.length);
         
@@ -79,5 +85,8 @@ class Paginate {
 
         this.target.prev.disabled = (this.current === 0);
         this.target.next.disabled = (this.current + 1 >= this.max);
+        
+        this.url.searchParams.set('p', page);
+        window.history.replaceState({}, '', this.url);
     }
 }
