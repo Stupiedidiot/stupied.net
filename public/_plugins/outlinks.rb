@@ -1,9 +1,11 @@
 module StupiedOutlinks
+
     Jekyll::Hooks.register :site, :post_read do |site|
         docs = site.collections['outlinks']
         folder = "/outlinks/img/"
         placeholder = "placeholder.png"
 
+        browser = Stupied::WebCamera.new()
         if docs
             docs.docs.each do |doc|
                 ext = doc.data['ext'] || 'jpg'
@@ -11,18 +13,25 @@ module StupiedOutlinks
                 button = "#{doc.data['slug']}.#{ ext }";
 
                 raw = File.join(site.source, "/snail/_img", folder, thumbnail)
-                if File.exist?(raw)
-                    doc.data['thumbnail'] = File.join(folder, thumbnail)
-                    
-                    dime = FastImage.size(raw)
-                    if dime
-                        doc.data['dime'] = dime
+                if(!doc.data['dime'])
+                    if (File.exist?(raw))
+                        doc.data['thumbnail'] = File.join(folder, thumbnail)
+
+                        doc.data['dime'] = Stupied::Images.getDime(raw)
                     else
-                        doc.data['dime'] = [0,0]
+                        doc.data['thumbnail'] = site.config['placeholder']['img']
+                        doc.data['dime'] = [4,3]
+
+                        # if (Jekyll.env == "production")
+                            success = browser.get(site.dest, doc)
+                            if(success)
+                                doc.data['thumbnail'] = success
+                                doc.data['dime'] = Stupied::Images.getDime(File.join(site.dest, success))
+                            end
+                        # end
                     end
                 else
-                    doc.data['thumbnail'] = site.config['placeholder']['img']
-                    doc.data['dime'] = [4,3]
+                    puts "Dimensions already set!"
                 end
 
                 raw = File.join(site.source, "/snail/_img", folder, button)
@@ -31,5 +40,7 @@ module StupiedOutlinks
                 end
             end
         end
+
+        browser.close()
     end
 end
