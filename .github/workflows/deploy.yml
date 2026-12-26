@@ -1,48 +1,40 @@
-name: Deploy to Nekoweb Mirror!
+name: Deploy Website
 
 on:
   push:
     branches:
       - main
 
-concurrency:
-  group: deploy-to-neocities-n-nekoweb
-  cancel-in-progress: true
-
-env:  
-  JEKYLL_ENV: production
-  SUPPORTER: false
-
 jobs:
   deploy:
     runs-on: ubuntu-latest
+    permissions:
+      contents: read
 
     steps:
-    - uses: actions/checkout@v3
-
-    - name: Setup Ruby
+    - name: Check this Out!
+      uses: actions/checkout@v6
+    
+    - name: Install Ruby
       uses: ruby/setup-ruby@v1
       with:
-        ruby-version: '3.4.5'
+        ruby-version: '3.4'
+        bundler-cache: true
 
-    - name: Install Jekyll Bundle 
-      run: bundle install
+    - name: Install ImageMagick and FFMPEG
+      run: |
+        sudo apt-get update
+        sudo apt-get install -y imagemagick ffmpeg
+        magick -version || convert -version
+        ffmpeg -version
 
-    # NEKOWEB BUILD START
-    - name: Build website 4 Nekoweb Mirror
-      run: |
-        bundle exec jekyll build --config _config.yml,cowtools/config/nekoweb.yml,cowtools/config/deploy.yml
-        
-    - name: modify _site
-      run: |
-        rm -rf _site/webgardens/
-        rm -rf _site/webgarden.html
-        
-    - name: deploy2nekoweb
-      uses: indiefellas/deploy2nekoweb@main
+    - name: Build Website
+      run: bundle exec jekyll build --config _config.yml,cowtools/config/deploy.yml
+      env:
+          JEKYLL_ENV: production
+
+    - uses: cloudflare/wrangler-action@v4
       with:
-        nekoweb-api-key: ${{ secrets.NEKOWEB_API_TOKEN }}
-        nekoweb-domain: 'stupied.nekoweb.org'
-        nekoweb-username: 'stupied'
-        directory: '_site'
-    # NEKOWEB BUILD END
+        apiToken: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+        accountId: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+        command: pages deploy _site --branch=main --project-name=stupied
