@@ -16,8 +16,7 @@ fiveserver.config.js
 .trash
 _private
 .keep-the-rhythm
-**/.obsidian/*
-!**/.obsidian/community-plugins.json
+.obsidian
 
 # Syncthing
 ~syncthing*.tmp
