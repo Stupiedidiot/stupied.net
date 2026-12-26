@@ -8,10 +8,10 @@ group :jekyll_plugins do
     gem 'fastimage', '~> 2.4'
 end
 
-gem 'wdm', '>= 0.1.0', platforms: [:windows]
-gem 'tzinfo', '>= 2.0.6', platforms: [:windows]
-gem 'tzinfo-data', platforms: [:windows]
+gem 'tzinfo', '>= 2.0.6'
+gem 'tzinfo-data'
 
+gem 'bigdecimal', '>= 4.1.4'
 gem 'fiddle', '~> 1.1', '>= 1.1.8'
 gem "addressable", ">= 2.9.0"
 gem 'logger', '~> 1.7'
