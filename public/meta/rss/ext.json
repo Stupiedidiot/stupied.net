@@ -1,11 +1,14 @@
 ---
 layout: none
 ---
-{% assign FEED = site.art | concat: site.posts | sort: 'date' | reverse %}
+{% assign FEED = site.art | concat: site.posts | where_exp: "item", "item.date <= site.time" | sort: 'date' | reverse %}
 [
     {%- for item in FEED limit: 15 -%}
         {
-            "link": {{ item.url | absolute_url | jsonify }},
+            {% assign dir = item.url | split: "/" %}
+            "slug": {{ dir | last | jsonify }},
+            "url": {{ item.url | absolute_url | jsonify }},
+            "dir": {{ dir | pop | join: "/" | append: "/" | jsonify }},
             "title": {{ item.title | jsonify }},
             "date": {{ item.date | date: "%Y-%m-%dT%H-%M" | jsonify }}
         }

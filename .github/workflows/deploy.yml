@@ -38,3 +38,10 @@ jobs:
         apiToken: ${{ secrets.CLOUDFLARE_API_TOKEN }}
         accountId: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
         command: pages deploy _site --branch=main --project-name=stupied
+
+    - name: Deploy to Neocities
+      env:
+        NEOCITIES_KEY: ${{ secrets.NEOCITIES_API_TOKEN }}
+      run: |
+        gem install neocities
+        ruby cowtools/neocities.rb
