@@ -8,11 +8,9 @@ group :jekyll_plugins do
     gem 'fastimage', '~> 2.4'
 end
 
-if Gem.win_platform?
-  gem 'wdm', '>= 0.1.0'
-  gem 'tzinfo', '>= 2.0.6' 
-  gem 'tzinfo-data'
-end
+gem 'wdm', '>= 0.1.0', platforms: [:windows]
+gem 'tzinfo', '>= 2.0.6', platforms: [:windows]
+gem 'tzinfo-data', platforms: [:windows]
 
 gem 'fiddle', '~> 1.1', '>= 1.1.8'
 gem "addressable", ">= 2.9.0"
