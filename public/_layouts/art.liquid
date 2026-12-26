@@ -5,6 +5,7 @@ category: art
 
 js:
 - /art/main.js
+- /meta/js/toc.js
 ---
 
 {% include_cached layout/subnav.liquid cat="art" data=site.data.nav.art %}
@@ -22,7 +23,7 @@ js:
 {% endif %}
 
 <div id="art_container" class="{{ split }}">
-    <div id="art_main">
+    <div id="art_main" class="bleh">
     {% if content contains 'justified-gallery' %}
         {{ content | justifyImages: 'snail/_img/art/' }}
     {% else %}
@@ -47,7 +48,16 @@ js:
                         </ul>
                     </section>
                 {% else %}
-                    {% include_relative {{ aside }} %} 
+                    {% include_relative {{ aside }} %}
+
+                    <div class="toc-parent hidden">
+                        <details open>
+                            <summary>
+                                <span class="h4">Table of Contents</span>
+                            </summary>
+                            <div class="toc-target"></div>
+                        </details>
+                    </div>
                 {% endif %}
             </div>
         </aside>

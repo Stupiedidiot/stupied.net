@@ -12,13 +12,17 @@ class node {
 }
 
 
-const TOC_CONTENT = document.querySelector('.content');
+// TODO: blehhhhhhhh
+const TOC_CONTENT = document.querySelector(".content, .bleh");
 if (TOC_CONTENT) {
     const TOC_PARENT = document.querySelector('.toc-parent');
     const TOC_TARGET = document.querySelector('.toc-target');
     const TOC_HEADERS = TOC_CONTENT.querySelectorAll('h2, h3, h4, h5, h6');
+
+    console.log(TOC_TARGET)
+    console.log(TOC_HEADERS)
     
-    if (TOC_HEADERS.length > 0) { 
+    if (TOC_TARGET && TOC_HEADERS.length > 0) { 
         let root = createTree(TOC_HEADERS);
         let result = preorder(root);
         result.querySelector('ul > li').remove();
