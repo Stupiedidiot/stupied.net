@@ -2,7 +2,7 @@
 ext: jpg
 date: 2026-11-06T21:27
 title: Fatherless Behaviour
-alt:
+alt: Digital doodles of Mitch. She is pointing at the viewer and saying "Fatherless behaviour".
 tags:
   - digital
   - ocs

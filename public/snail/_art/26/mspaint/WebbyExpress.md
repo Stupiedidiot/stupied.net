@@ -2,7 +2,7 @@
 ext: jpg
 date: 2026-11-10T21:07
 title: More MSPaint Doodles
-alt:
+alt: Crudely done MS Paint doodle of Edwina Tor, Casssandra, Jessie and Json.
 extra:
   - 26/mspaint/Worth-It.jpg
 tags:

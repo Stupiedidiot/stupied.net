@@ -2,7 +2,7 @@
 ext: jpg
 date: 2026-09-30T09:05
 title:
-alt:
+alt: A digital drawing of the WebExpress cast. It includes Edwina Tor, Cassandra, Mrs. Hamilton, Jessie, and Jason.
 extra:
   - 26/webexpress/Logo.jpg
   - 26/webexpress/Cast-Splash.jpg
