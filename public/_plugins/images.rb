@@ -1,7 +1,7 @@
 require 'fastimage'
 require 'time'
 
-module Jekyll
+module Stupied
     module ImageHook
         Jekyll::Hooks.register :site, :post_read do |site|
             curr_time = Time.now
@@ -20,22 +20,14 @@ module Jekyll
                 docs = col.docs.select {|e| e.data['date'] <= curr_time }
                 docs_size = docs.size
                 docs.each_with_index do |doc, i|
+                    doc.data["year"] = doc.date.year
                     doc.data['index'] = docs_size - 1 - i
 
                     slug = doc.path.split(folder_col)[1].sub('.md', "." + doc.data['ext'])
-                    doc.data['thumbnail'] = "/#{label}/img/#{slug}"
+                    doc.data['thumbnail'] = File.join("/", label, "img", slug)
                     doc.data['img'] = slug
-                    raw = File.join(site.source, folder, slug)
-                    if File.exist?(raw)
-                        dime = FastImage.size(raw)
-                        if dime
-                            doc.data['dime'] = dime
-                        else
-                            doc.data['dime'] = [0,0]
-                        end
-                    else
-                        doc.data['dime'] = [0,0]
-                    end
+
+                    doc.data['dime'] = Stupied::Images.getDime(File.join(site.source, folder, slug))
 
                     if (doc.content.strip != '')
                         doc.data['w_comment'] = true
@@ -44,6 +36,29 @@ module Jekyll
 
                     if(doc.data['comic'] && comics[doc.data['comic']])
                         doc.data['url_alt'] = "#{comics[doc.data['comic']]}?p=#{doc.data['img']}"
+                    end
+
+                    if doc.data['extra']
+                        doc.data['extra'].map! do |e|
+                            img = ""
+                            alt = ""
+
+                            if e.is_a?(Hash)
+                                img = e['img'] || e[:img]
+                                alt = e['alt'] || e[:alt]
+                            else
+                                img = e
+                            end
+                            
+                            temp = {
+                                "img" => img,
+                                "thumbnail" => File.join("/", label, "img", img),
+                                "dime" => Stupied::Images.getDime(File.join(site.source, folder, img)),
+                                "alt" => alt
+                            }
+
+                            temp
+                        end
                     end
 
                     tags = []
@@ -72,6 +87,7 @@ module Jekyll
         end
     end
 
+    # TODO: rework this lol
     module ImageFilters
         # Returns array of dimension
         def getDime(input, dir = nil)
@@ -86,17 +102,8 @@ module Jekyll
                 dir = (@context.registers[:page]['dir'] || '')
                 path = File.join(source, dir,input)
             end
-            
-            if File.exist?(path)
-                dimensions = FastImage.size(path)
-                if dimensions
-                    return dimensions
-                else
-                    
-                end
-            else
-                return [0,0]
-            end
+
+            return Stupied::Images.getDime(path)
         end
 
         # returns string of dimensions
@@ -124,6 +131,23 @@ module Jekyll
             input
         end
     end
+
+    class Images
+        def self.resize(img, dime = "50%", quality = "90")
+            system("magick", img, "-resize", dime, "-quality", quality, "-background", "white", img)
+        end
+
+        def self.getDime(path)
+            if File.exist?(path)
+                dime = FastImage.size(path)
+                return dime if dime
+                puts "Cannot get Dimension of #{path}"
+            else
+                puts "#{ path } does not exist."
+            end
+            return [0,0]
+        end
+    end
 end
 
-Liquid::Template.register_filter(Jekyll::ImageFilters)
+Liquid::Template.register_filter(Stupied::ImageFilters)

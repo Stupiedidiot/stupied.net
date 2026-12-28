@@ -1,6 +1,3 @@
-<script type="text/javascript" src="/meta/js/lightbox.js" defer></script>
-<script type="text/javascript" src="/meta/js/toc.js" defer></script>
-
 {%- capture thumbnail -%}
     {% if page.thumbnail %}
         <img src="{{ page.thumbnail }}" alt="{{ page.alt }}" class="border ratio-1-1">
@@ -10,9 +7,12 @@
 {%- capture info -%}
     <div class="tooltip">
         <h1>{{ page.title }}</h1>
-        <time class="h4 clr-accent-dk" datetime="{{ page.date | date_to_xmlschema }}">
-            {{ page.date | date: "%B %-d, %Y" }}
-        </time>
+        {% if page.date %}
+            <time class="h4 clr-accent-dk" datetime="{{ page.date | date_to_xmlschema }}">
+                {{ page.date | date: "%B %-d, %Y" }}
+            </time>    
+        {% endif %}
+        
         {% if page.description %}
             {{ page.description | markdownify }}
         {% endif %}
