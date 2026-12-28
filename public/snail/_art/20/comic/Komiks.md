@@ -6,6 +6,6 @@ tags:
   - watercolor
   - ink
   - ocs
-category: zombie
+comic: zombie
 ---
 

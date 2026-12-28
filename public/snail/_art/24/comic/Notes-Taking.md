@@ -10,6 +10,6 @@ tags:
   - sunny
   - eighty-four
   - digital
-category: eighty-four
+comic: eighty-four
 ---
 

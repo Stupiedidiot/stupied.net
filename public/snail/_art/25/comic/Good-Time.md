@@ -7,5 +7,5 @@ tags:
   - jay
   - august
   - psych
-category: psych
+comic: psych
 ---

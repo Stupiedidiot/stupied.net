@@ -8,6 +8,6 @@ extra:
 tags:
   - digital
   - sona
-category: askal
+comic: askal
 ---
 

@@ -10,5 +10,5 @@ tags:
   - mary
   - jay
   - psych
-category: psych
+comic: psych
 ---

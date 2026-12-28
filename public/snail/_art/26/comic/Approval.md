@@ -9,5 +9,5 @@ tags:
   - daphne
   - charmaine
   - psych
-category: psych
+comic: psych
 ---

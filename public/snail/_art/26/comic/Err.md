@@ -11,5 +11,5 @@ tags:
   - jay
   - evan
   - psyche
-category: psych
+comic: psych
 ---

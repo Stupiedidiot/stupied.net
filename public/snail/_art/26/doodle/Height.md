@@ -11,5 +11,5 @@ tags:
   - august
   - evan
 alt: August July teasing Jay Swift about his height. The measurements are 5'9 and 5'3 respectively.
-category: psych
+comic: psych
 ---

@@ -9,5 +9,5 @@ tags:
   - psych
   - jay
 title:
-category: psych
+comic: psych
 ---

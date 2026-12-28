@@ -10,7 +10,7 @@ extra:
 tags:
   - traditional
   - ink
-category: misc
+comic: misc
 ---
 
 This is a comic me and my friend took turns drawing panels for.

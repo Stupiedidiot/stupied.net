@@ -9,7 +9,7 @@ module StupiedComics
         if docs && art
             docs.docs.each do |doc|
                 doc.data['thumbnail'] = folder + doc['slug'] + ".png"
-                docs_rel = art.docs.select { |e| e.data['category'] == doc['slug'] && e.data['date'] < site.time }
+                docs_rel = art.docs.select { |e| e.data['comic'] == doc['slug'] && e.data['date'] < site.time }
 
                 next if(docs_rel.size == 0)
                 doc.data['date'] = docs_rel[-1].data['date']

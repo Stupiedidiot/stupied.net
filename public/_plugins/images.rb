@@ -11,6 +11,7 @@ module Jekyll
                 comics[e.data['slug']] = e.url
             end
 
+            # TODO: should really learn how to cache stuff lol
             site.collections.each do |label, col|
                 next unless col.metadata['gallery']
                 folder = File.join('snail/_img', label , 'img')
@@ -41,8 +42,8 @@ module Jekyll
                         doc.content = doc.content.gsub(/\]\(_#{label}\//, "](/#{label}/p/")
                     end
 
-                    if(doc.data['category'] && comics[doc.data['category']])
-                        doc.data['url_alt'] = "#{comics[doc.data['category']]}?p=#{doc.data['img']}"
+                    if(doc.data['comic'] && comics[doc.data['comic']])
+                        doc.data['url_alt'] = "#{comics[doc.data['comic']]}?p=#{doc.data['img']}"
                     end
 
                     tags = []

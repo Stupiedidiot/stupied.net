@@ -8,5 +8,5 @@ tags:
   - psych
   - kooky
   - mitch
-category: psych
+comic: psych
 ---

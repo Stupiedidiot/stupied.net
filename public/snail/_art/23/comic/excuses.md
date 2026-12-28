@@ -7,6 +7,6 @@ tags:
   - sona
   - ink
   - pencil
-category: misc
+comic: misc
 ---
 

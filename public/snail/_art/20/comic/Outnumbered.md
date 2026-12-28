@@ -5,7 +5,7 @@ tags:
   - traditional
   - pencil
   - ink
-category: misc
+comic: misc
 ---
 
 a small thing i made of my friend's ocs

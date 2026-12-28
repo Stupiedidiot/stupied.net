@@ -10,5 +10,5 @@ tags:
   - cheeze
   - ocs
   - digital
-category: pmd
+comic: pmd
 ---

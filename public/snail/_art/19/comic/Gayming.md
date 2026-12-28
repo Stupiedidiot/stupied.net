@@ -6,6 +6,6 @@ tags:
   - pencil
   - ink
   - ocs
-category: misc
+comic: misc
 ---
 

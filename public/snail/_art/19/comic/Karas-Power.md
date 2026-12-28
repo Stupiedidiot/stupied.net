@@ -8,6 +8,6 @@ tags:
   - ink
   - ocs
   - kara-fox
-category: misc
+comic: misc
 ---
 

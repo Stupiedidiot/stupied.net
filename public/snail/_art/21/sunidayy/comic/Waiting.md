@@ -5,6 +5,6 @@ tags:
   - digital
   - sunni
   - ocs
-category: sunidayy
+comic: sunidayy
 ---
 

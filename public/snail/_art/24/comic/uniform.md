@@ -9,6 +9,6 @@ tags:
   - eighty-four
   - digital
   - doodle
-category: eighty-four
+comic: eighty-four
 ---
 

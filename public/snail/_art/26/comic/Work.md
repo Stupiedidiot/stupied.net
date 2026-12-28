@@ -5,5 +5,5 @@ alt:
 tags:
   - digital
   - sona
-category: misc
+comic: misc
 ---

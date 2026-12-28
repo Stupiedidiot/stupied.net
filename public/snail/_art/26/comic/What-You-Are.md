@@ -8,6 +8,6 @@ tags:
   - lily
   - june
   - psych
-category: psych
+comic: psych
 ---
 

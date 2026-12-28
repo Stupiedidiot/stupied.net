@@ -9,7 +9,7 @@ extra:
 tags:
   - fanart
   - digital
-category: puyo
+comic: puyo
 ---
 
 Idk some dumb Puyo comic I made,,

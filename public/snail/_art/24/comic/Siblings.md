@@ -8,7 +8,7 @@ tags:
   - carmen
   - ocs
   - digital
-category: pmd
+comic: pmd
 ---
 
 Never got around finishing this one, but the purpose of this comic was to show their postal system.

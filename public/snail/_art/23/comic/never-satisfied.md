@@ -6,6 +6,6 @@ tags:
   - digital
   - sona
   - jam
-category: misc
+comic: misc
 ---
 

@@ -5,6 +5,6 @@ tags:
   - traditional
   - ink
   - ocs
-category: misc
+comic: misc
 ---
 

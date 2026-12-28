@@ -14,5 +14,5 @@ tags:
   - jay
   - issac
   - juan
-category: psych
+comic: psych
 ---

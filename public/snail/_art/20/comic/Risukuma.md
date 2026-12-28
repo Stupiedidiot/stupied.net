@@ -7,6 +7,6 @@ tags:
   - ink
   - fanart
   - puyo
-category: puyo
+comic: puyo
 ---
 

@@ -7,6 +7,6 @@ tags:
   - ink
   - fanart
   - ace-attorney
-category: aa
+comic: aa
 ---
 

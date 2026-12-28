@@ -7,5 +7,5 @@ tags:
   - lily
   - evan
   - psych
-category: psych
+comic: psych
 ---

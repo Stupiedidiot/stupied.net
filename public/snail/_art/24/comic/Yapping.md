@@ -9,5 +9,5 @@ tags:
   - maudie
   - ocs
   - digital
-category: pmd
+comic: pmd
 ---

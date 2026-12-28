@@ -7,6 +7,6 @@ tags:
   - psyche
   - jay
   - psych
-category: psych
+comic: psych
 ---
 

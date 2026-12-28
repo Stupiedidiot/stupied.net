@@ -11,6 +11,6 @@ tags:
   - jay
   - psych
 title: Help
-category: psych-old
+comic: psych-old
 ---
 

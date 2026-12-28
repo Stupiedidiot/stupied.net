@@ -14,4 +14,5 @@ tags:
   - kooky
   - issac
   - mitch
+comic: psych
 ---

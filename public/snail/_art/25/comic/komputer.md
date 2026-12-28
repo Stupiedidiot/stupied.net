@@ -5,7 +5,7 @@ title: Komputer
 tags:
   - digital
   - sona
-category: misc
+comic: misc
 ---
 
 komputer - my only friend, my greatest enemy..

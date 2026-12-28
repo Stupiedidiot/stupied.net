@@ -5,7 +5,7 @@ title: Banana Overlord
 tags:
   - traditional
   - ink
-category: misc
+comic: misc
 ---
 
 Another comic me and my friend took turns writing for.

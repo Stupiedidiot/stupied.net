@@ -6,7 +6,7 @@ tags:
   - pencil
   - ink
   - ocs
-category: misc
+comic: misc
 ---
 
 She is so based for this

@@ -12,6 +12,6 @@ tags:
   - lily
   - psych
 title: DNA
-category: psych-old
+comic: psych-old
 ---
 

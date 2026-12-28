@@ -6,7 +6,7 @@ tags:
   - sunni
   - dayy
   - ocs
-category: sunidayy
+comic: sunidayy
 ---
 
 The reference in here is such an ancient relic.

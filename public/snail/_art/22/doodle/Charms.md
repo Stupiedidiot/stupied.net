@@ -9,6 +9,6 @@ tags:
   - sunny
   - wendy
   - eighty-four
-category: eighty-four
+comic: eighty-four
 ---
 

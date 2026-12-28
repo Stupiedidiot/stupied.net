@@ -9,6 +9,6 @@ tags:
   - jay
   - evan
   - psyche
-category: psych
+comic: psych
 ---
 A beginning of a beautiful lifelong friendship :)

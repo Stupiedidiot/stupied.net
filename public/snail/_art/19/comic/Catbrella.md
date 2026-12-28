@@ -5,6 +5,6 @@ tags:
   - traditional
   - pencil
   - ink
-category: misc
+comic: misc
 ---
 
