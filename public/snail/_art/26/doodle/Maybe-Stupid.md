@@ -6,5 +6,8 @@ tags:
   - ink
   - sona
 alt: Chibi doodle of Stupied staring at the floor beside to text that reads "I may be stupid (you are)".
+category:
+  - sketchbook
+  - stolen
 ---
 

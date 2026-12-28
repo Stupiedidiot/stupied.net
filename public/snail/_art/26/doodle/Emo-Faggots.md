@@ -8,5 +8,7 @@ tags:
   - athena
   - psych
 alt: A screenshot of a Youtube video entitled "Easily Amused Emo Faggots". The thumbnail has Evan Odd and Athena drawn over it.
+category:
+  - meme
 ---
 

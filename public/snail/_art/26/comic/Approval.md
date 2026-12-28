@@ -10,4 +10,6 @@ tags:
   - charmaine
   - psych
 comic: psych
+category:
+  - comic
 ---

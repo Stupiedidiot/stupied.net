@@ -12,4 +12,6 @@ tags:
   - evan
   - psyche
 comic: psych
+category:
+  - comic
 ---

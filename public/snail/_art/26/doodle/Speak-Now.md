@@ -8,5 +8,7 @@ tags:
   - psych
   - jay
   - august
+category:
+  - comic
 ---
 Redraw of [this](https://imgur.com/a/f9vmsJV) panel of Mopsy.

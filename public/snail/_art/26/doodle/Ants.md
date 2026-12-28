@@ -10,5 +10,7 @@ tags:
   - psych
   - issac
   - kooky
+category:
+  - doodle
 ---
 They are both so very dear to me, you guys have no idea

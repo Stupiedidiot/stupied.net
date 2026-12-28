@@ -14,5 +14,7 @@ tags:
   - pinguin
   - athlete
   - nurse
+category:
+  - sheet
 ---
 I've always envision the cast in a minimal color palette so that, if it ever gets started on, it be easier to make the art for the game. Also please don't look into their character profiles rn, it is *empty!!!*

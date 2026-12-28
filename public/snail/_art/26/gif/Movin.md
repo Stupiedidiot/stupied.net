@@ -9,5 +9,7 @@ tags:
   - daphne
   - psych
 alt: Looping animation of Daphne saying "Please stay still" while carrying Mary Day, who is happily kicking her feet along.
+category:
+  - gif
 ---
 

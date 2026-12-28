@@ -1,0 +1,23 @@
+---
+layout: art
+title: 2026 Gallery
+thumbnail: /art/img/26/doodle/Monkey.png
+description: The archive's filtering system made me realize how neglected some of my OCs are. So I focused less on making fully rendered background pieces and let my self doodle them for fun. Also made a handful of comics and gifs.
+year: 2026
+
+category_text:
+    bracelet:
+        title: Bracelet
+        text: hell yeah, hell yeah
+---
+
+{% include blog/header.liquid %}
+
+<article>
+    {% assign data = site.art | where: "year", page.year | where_exp: "item", "item.date <= site.time" %}
+    {% include test.liquid data=data depth=0 %}
+</article>
+
+<div class="border-dashed-top border-accent">
+    {% include widget/nextprev.liquid prev="2025" next="2027" %}
+</div>

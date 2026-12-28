@@ -5,5 +5,7 @@ title: Ranah
 tags:
   - digital
 alt: Attack for Beetke.
+category:
+  - artfight
 ---
 Attack for [Beetke](https://artfight.net/attack/16174764.ranah)

@@ -8,5 +8,6 @@ tags:
   - tara
   - pmd
 alt: Tara the Totodile laughing at a teary eyed Bulbasaur. The text pointing at Bulbasaur reads "doesn't know we live in a simulation".
+category:
 ---
 

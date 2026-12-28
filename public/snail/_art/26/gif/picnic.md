@@ -10,5 +10,7 @@ tags:
   - psych
   - ych
 pinned: true
+category:
+  - gif
 ---
 Sample for a YCH splash page. You can view it live over [here](https://ych.stupied.net/picnic/).

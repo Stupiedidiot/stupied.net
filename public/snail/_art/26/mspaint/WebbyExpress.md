@@ -17,5 +17,8 @@ tags:
   - kooky
   - issac
   - psyche
+category:
+  - doodle
+  - mspaint
 ---
 Doodling in the school laboratory. There is something so deeply endearing about seeing your OCs poorly drawn. It also makes for a fun test to see whether your character designs are well defined enough to be recognized.

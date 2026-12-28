@@ -10,6 +10,9 @@ tags:
   - juan
   - issac
   - mspaint
+category:
+  - doodle
+  - mspaint
 ---
 
 Doodles made in MS Paint with the Computers for our programming class.

@@ -5,5 +5,7 @@ title: Reunion
 tags:
   - digital
 alt: Attack for Embersacher.
+category:
+  - artfight
 ---
 Attack for [Embersacher](https://artfight.net/attack/13935368.reunion).

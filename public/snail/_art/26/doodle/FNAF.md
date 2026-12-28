@@ -10,4 +10,6 @@ tags:
   - digital
   - fanart
   - fnaf
+category:
+  - doodle
 ---

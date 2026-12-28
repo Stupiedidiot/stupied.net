@@ -7,4 +7,6 @@ tags:
   - jay
   - psych
 alt: Doodle of Jay Swift flipping the viewer off.
+category:
+  - doodle
 ---

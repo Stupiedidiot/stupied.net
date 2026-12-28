@@ -15,4 +15,7 @@ tags:
   - issac
   - mitch
 comic: psych
+category:
+  - comic
+  - bracelet
 ---

@@ -5,6 +5,8 @@ title: Two Wizards
 tags:
   - digital
 alt: Attack for Falsedawn.
+category:
+  - artfight
 ---
 
 Attack for [Falsedawn](https://artfight.net/attack/14741799.two-wizards).

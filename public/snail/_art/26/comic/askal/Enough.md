@@ -6,4 +6,7 @@ tags:
   - digital
   - sona
 comic: askal
+category:
+  - comic
+  - askal
 ---

@@ -9,4 +9,6 @@ tags:
   - psych
   - kooky
   - mitch
+category:
+  - gif
 ---

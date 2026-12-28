@@ -6,4 +6,6 @@ tags:
   - digital
   - sona
 comic: misc
+category:
+  - comic
 ---

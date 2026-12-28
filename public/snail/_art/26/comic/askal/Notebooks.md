@@ -5,5 +5,8 @@ tags:
   - digital
   - sona
 comic: askal
+category:
+  - comic
+  - askal
 ---
 Ruminating about a part of my history lost out of fear.

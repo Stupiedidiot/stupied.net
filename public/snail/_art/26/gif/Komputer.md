@@ -7,4 +7,6 @@ tags:
   - psych
   - psyche
 alt: Animated looping gif of Psyche Lea typing on her computer.
+category:
+  - gif
 ---

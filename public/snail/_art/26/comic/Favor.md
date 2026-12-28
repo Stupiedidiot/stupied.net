@@ -15,4 +15,6 @@ tags:
   - issac
   - juan
 comic: psych
+category:
+  - comic
 ---

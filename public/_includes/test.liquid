@@ -1,0 +1,59 @@
+{% assign heading_level = include.depth | plus: 2 | at_most: 6 %}
+{% assign groups = include.data | group_by_exp: "e", "e.category[include.depth]" %}
+
+{% for group in groups %}
+    {% if group.name == "" or group.name == nil %}
+        {% capture curr_content %}
+            <div class="justified-gallery w-space">
+                {% for item in group.items reversed %}
+                    <img src="{{ item.thumbnail }}" alt="{{ item.alt }}" style="--width: {{ item.dime[0] }}; --height: {{ item.dime[1] }};">
+
+                    {% if item.extra %}
+                        {% for extra in item.extra %}
+                            <img src="{{ extra.thumbnail }}" alt="{{ extra.alt }}" style="--width: {{ extra.dime[0] }}; --height: {{ extra.dime[1] }};">
+                        {% endfor %}
+                    {% endif %}
+
+                {% endfor %}
+            </div>
+        {% endcapture %}
+
+        {% if include.depth == 0 %}
+            <div class="padded">
+                {{ curr_content }}
+            </div>
+        {% else %}
+            {{ curr_content }}
+        {% endif %}
+    {% else %}
+        {% capture header %}
+            <h{{ heading_level }}>{{ page.category_text[group.name].title | default: group.name }}</h{{ heading_level }}>
+        {% endcapture %}
+
+        {% capture next_content %}
+            <div>
+                {% if page.category_text[group.name] %}
+                    {{ page.category_text[group.name].text | markdownify }}
+                {% endif %}
+                
+                {% assign next_depth = include.depth | plus: 1 %}
+                {% include test.liquid data=group.items depth=next_depth %}
+                </div>
+        {% endcapture %}
+
+        {% if include.depth == 0 %}
+            <div class="padded border-dashed-top border-gray">
+                {{ header }}        
+                {{ next_content }}
+            </div>
+        {% else %}
+            <fieldset>
+                <legend>
+                    {{ header }}        
+                </legend>
+                {{ next_content }}
+            </fieldset>
+        {% endif %}
+        
+    {% endif %}
+{% endfor %}

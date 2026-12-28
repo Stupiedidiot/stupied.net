@@ -7,5 +7,7 @@ tags:
   - ocs
   - psych
   - charmaine
+category:
+  - doodle
 ---
 This was supposed to be an attempt with lasso art but didn't fully commit to it because of how bad it looked.

@@ -7,5 +7,7 @@ tags:
   - ocs
   - psych
   - issac
+category:
+  - doodle
 ---
 Okay canonically he would despise the church much later in his life, I just wanted to draw him with coffee lol.

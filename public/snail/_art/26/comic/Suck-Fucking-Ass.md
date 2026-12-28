@@ -10,5 +10,7 @@ tags:
   - evan
   - psyche
 comic: psych
+category:
+  - comic
 ---
 A beginning of a beautiful lifelong friendship :)

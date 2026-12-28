@@ -9,6 +9,8 @@ tags:
   - jay
   - psych
 alt: A lineup of Psyche Lea, Evan Odd, and Jay Swift as kids. Jay is teary eyed and has his arms crossed saying "I don't wanna go".
+category:
+  - sheet
 ---
 Lately been really fixated on their dynamic as kids...
 

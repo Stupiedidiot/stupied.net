@@ -5,6 +5,8 @@ title: Tankya
 tags:
   - digital
 alt: Attack for Dwinky.
+category:
+  - artfight
 ---
 
 Attack for [Dwinky](https://artfight.net/attack/14967872.tankya)

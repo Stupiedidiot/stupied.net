@@ -6,5 +6,7 @@ tags:
   - digital
   - edwina
 alt: Blue cartoony anthropomorphic dog wearing a pilot outfit. She is saluting to the viewer.
+category:
+  - webexpress
 ---
 

@@ -7,4 +7,6 @@ tags:
   - fanart
   - ducktales
   - disney
+category:
+  - doodle
 ---

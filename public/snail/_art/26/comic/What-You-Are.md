@@ -9,5 +9,7 @@ tags:
   - june
   - psych
 comic: psych
+category:
+  - comic
 ---
 

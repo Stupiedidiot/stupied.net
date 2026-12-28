@@ -5,5 +5,8 @@ tags:
   - traditional
   - ink
 alt: Scan of a notebook filled with quations covered by freehand doodles of Philippine presidents and people stretching.
+category:
+  - sketchbook
+  - stolen
 ---
 

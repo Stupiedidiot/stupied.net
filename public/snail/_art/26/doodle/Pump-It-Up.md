@@ -8,6 +8,8 @@ tags:
   - psych
   - kooky
   - juan
+category:
+  - doodle
 ---
 
 Based on this toddler I saw playing the game with his parents. The kid stepped on one tile while the parents stepped on the remaining tiles. It was really cute actually.

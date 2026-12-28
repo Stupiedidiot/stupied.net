@@ -10,5 +10,8 @@ tags:
   - psych
   - sona
   - mspaint
+category:
+  - doodle
+  - mspaint
 ---
 MS Paint doodle made during our class to introduce ourselves.

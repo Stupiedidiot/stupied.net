@@ -8,4 +8,6 @@ tags:
   - august
   - jay
 alt: Animated looping gif of Jay Swift nagging at August July, who's tail is wagging happily.
+category:
+  - gif
 ---

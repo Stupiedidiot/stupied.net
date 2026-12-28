@@ -8,4 +8,6 @@ tags:
   - issac
   - kooky
   - psych
+category:
+  - doodle
 ---

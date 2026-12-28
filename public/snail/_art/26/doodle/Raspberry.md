@@ -8,5 +8,7 @@ tags:
   - psych
   - psyche
 alt: Psyche Lea sticking her tongue out.
+category:
+  - doodle
 ---
 I like to imagine she has a bad habit of sticking her tongue out when she's bored or playing video games.

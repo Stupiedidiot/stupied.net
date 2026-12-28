@@ -5,5 +5,7 @@ title: Geo
 tags:
   - digital
 alt: Attack for Ohgeeia.
+category:
+  - artfight
 ---
 Attack for [Ohgeeia](https://artfight.net/attack/14429337.geo).

@@ -7,4 +7,6 @@ tags:
   - ocs
   - psych
   - mary
+category:
+  - doodle
 ---

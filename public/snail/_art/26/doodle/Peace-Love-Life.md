@@ -14,4 +14,7 @@ tags:
   - sona
   - psyche
   - jay
+category:
+  - sketchbook
+  - BSCS2
 ---

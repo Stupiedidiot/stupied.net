@@ -7,6 +7,8 @@ tags:
   - ocs
   - mitch
   - psych
+category:
+  - sheet
 ---
 
 Character I've been thinking about but only got into actually drawing. I love her very *very* much. Though, drawing reminded me how I wanted to redesign Mary.
