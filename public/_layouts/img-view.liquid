@@ -19,8 +19,8 @@ js:
                 {{ content }}
             {% endif %}
 
-            {% if site.comics and page.category %}
-                {% assign comic = site.comics | where: "slug", page.category | first %}
+            {% if site.comics and page.comic %}
+                {% assign comic = site.comics | where: "slug", page.comic | first %}
                 {% if comic %}
                     {%- capture thumbnail -%}
                         <img src="{{ comic.thumbnail }}" alt="Thumbnail for {{ comic.title }}" class="border ratio-1-1">
