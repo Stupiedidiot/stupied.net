@@ -2,8 +2,11 @@
 
 - label: Challenges
   items: 
+  - title: Artfight
+    link: /art/artfight
+    
   - title: Hatober
-    link: /chez/hatober/
+    link: /art/archive?t=hatober
 
   - title: Drawin
     link: /art/archive?t=drawin

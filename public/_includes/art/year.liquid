@@ -1,0 +1,39 @@
+{% comment %} TODO: wow i hate liquid! anyways, i think this could be better. {% endcomment %}
+{% for item in include.data %}
+    {% capture title %}
+        <h{{ include.heading }}>{{ item.title }}</h{{ include.heading }}>
+    {% endcapture %}
+    {% capture yay %}
+        {% if item.text %}
+            {{ item.text | markdownify }}
+        {% endif %}
+
+        {% if item.content %}
+            {{ item.content | justifyImages: "snail/_img/art/" }}
+        {% endif %}
+    {% endcapture %}
+    {% if include.heading == 2 %}
+        <div class="padded border-dashed-top border-gray">
+            {{ title }}
+            {{ yay }}
+
+            {% if item.sub.size > 0 %}
+                {% assign heading = include.heading | plus: 1 %}
+                {% include art/year.liquid data=item.sub heading=heading %}
+            {% endif %}
+        </div>
+    {% else %}
+        <fieldset>
+            <legend>
+                {{ title }}
+            </legend>
+
+            {{ yay }}
+
+            {% if item.sub.size > 0 %}
+                {% assign heading = include.heading | plus: 1 %}
+                {% include art/year.liquid data=item.sub heading=heading %}
+            {% endif %}
+        </fieldset>
+    {% endif %}
+{% endfor %}

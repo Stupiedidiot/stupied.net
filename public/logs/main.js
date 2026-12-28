@@ -130,7 +130,7 @@ async function init() {
 
     const MODAL = new Modal({
         "name": "logs",
-        "data": p,
+        "modal": p,
         "targets": micro_btns
     });
 

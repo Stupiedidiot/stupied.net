@@ -1,0 +1,42 @@
+---
+layout: art
+---
+
+{% include blog/header.liquid %}
+<div class="padded">
+    {{ content | justifyImages: "snail/_img/art/" }}
+</div>
+
+{% include art/year.liquid data=page.art_data heading=2 %}
+    
+{% comment %} TODO: probably a better way 4 this lol {% endcomment %}
+{% assign prev = page.title | minus: 1 %}
+{% assign next = page.title | plus: 1 %}
+
+<ul class="sub border-dashed-top border-accent">
+    {% if prev >= 2015 %}
+        <li>
+            <a id="nextprev_prev" href="{{ prev.url | default: prev }}" title="View Previous Page">
+                <span class="icon-arrow-thin-left"></span>
+                <span>Prev</span>
+            </a>
+        </li>    
+    {% endif %}
+    
+
+    <li>
+        <a href="{{ include.home | default: 'archive' }}">
+            <span class="icon-inbox-full"></span>
+            <span>Archive</span>
+        </a>
+    </li>
+
+    {% if next <= 2027 %}
+        <li>
+            <a id="nextprev_next" href="{{ next.url | default: next }}" title="View Next Page">
+                <span>Next</span>
+                <span class="icon-arrow-thin-right"></span>
+            </a>
+        </li>
+    {% endif %}
+</ul>

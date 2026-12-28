@@ -3,7 +3,7 @@
     <p>This portion utilizes javascript and will not work without it. Please consider toggling it on!</p>
 </noscript>
 
-{% if site.deploying %}
+{% if jekyll.environment == "production" %}
     <script src="https://giscus.app/client.js"
             data-repo="Stupiedidiot/stupied.net"
             data-repo-id="R_kgDOSe1atQ"

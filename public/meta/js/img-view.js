@@ -54,7 +54,7 @@ const TAGS_FILTER_OUT = [
 ];
 
 if (POST_CURR_IDX !== undefined) { 
-  fetch("/" + POST_FOLDER + "/main.json?v={{ site.time | date: '%Y-%m-%d' }}")
+  fetch("/" + POST_FOLDER + "/main.json?v=" + LAST_UPDATE)
     .then((response) => response.json())
     .then((art) => {
       // TAGS » pls remember to tidy this up

@@ -1,6 +1,7 @@
 ---
 layout: none
 ---
+const LAST_UPDATE = "{{ site.time | date: '%Y-%m-%d' }}";
 const WARNED = localStorage.getItem("warned");
 const THEME_VER = "theme_v2";
 var THEME = localStorage.getItem(THEME_VER);
@@ -59,6 +60,7 @@ function themeSwapGiscus(theme) {
   );
 }
 
+// TODO: make this less buggy lol
 var STICKY_CLIKED;
 document.addEventListener('DOMContentLoaded', () => {
   const STICKY_E = document.getElementById('page-sticky');

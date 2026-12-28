@@ -15,5 +15,6 @@ tags:
   - pepper
   - dissent
   - kit
+comic: dissent
 ---
 

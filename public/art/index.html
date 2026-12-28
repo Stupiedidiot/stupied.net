@@ -17,6 +17,7 @@ css:
  
       <h2><span class="icon-calendar"></span> Archive by Year</h2>
         <ul>
+          <li><a href="./2027">2027</a></li>
           <li><a href="./2026">2026</a></li>
           <li><a href="./2025">2025</a></li>
           <li><a href="./2024">2024</a></li>
@@ -28,13 +29,13 @@ css:
           <li><a href="./2018">2018</a></li>
           <li><a href="./2017">2017</a></li>
           <li><a href="./2016">2016</a></li>
+          <li><a href="./2015">2015</a></li>
         </ul>
     </div>
 
     <div id="links" class="padded">
       <h3>Hell Yeah!!</h3>
       <ul style="columns:2;">
-        <li><a href="./drawin">Drawin</a></li>
         <li><a href="./artfight">Artfight</a></li>
         <li><a href="/mii/">Mii Gallery</a></li>
         <li><a href="./feed.xml">RSS Feed</a></li>
@@ -56,6 +57,7 @@ css:
   </div>
 
 
+  {% capture featured %}
   <div class="justified-gallery">
     <img src="./img/26/comic/askal/Enough.jpg" alt="">
     <img src="./img/26/artfight/Zzzleepywulfff.jpg" alt="">
@@ -72,38 +74,7 @@ css:
     <img src="./img/26/doodle/Junior-High.jpg" alt="">
     <img src="./img/26/doodle/Constitution.jpg" alt="">      
   </div>
+  {% endcapture %}
+ 
+  {{ featured | justifyImages: "snail/_img/art/" }}
 </article>
-
-<div class="padded" id="sketchbooks" >
-  <h2><span class="icon-book-reference"></span> Sketchbooks!!</h2>
-  <div>
-    <a href="./2024#raffidelle" style="--width: 500; --height: 767;" title="Open Raffidelle Sketchbook">
-      <img src="./img/cover/2024-Raffidelle.webp" alt="">
-    </a>
-
-    <a href="./bear" style="--width: 318; --height: 472;" title="Open Raffidelle Sketchbook">
-      <img src="./img/cover/2024-Bear.webp" alt="">
-    </a>
-  
-    <a href="./2023#venda" style="--width: 659; --height: 434;" title="Open Raffidelle Sketchbook">
-      <img src="./img/cover/2023-Vanda.webp" alt="">
-    </a>
-  </div>
-
-  <div>
-    <a href="./2020#heeton" style="--width: 1519; --height: 1113;">
-      <img src="./img/cover/2020-Heeton.webp" alt="" title="Open Heeton Sketchbook">
-    </a>
-
-    <a href="./2019#cupcake" style="--width: 1519; --height: 2220;">
-      <img src="./img/cover/2019-Cupcake.webp" alt="" title="Open Cupcake Sketchbook">
-    </a>
-  </div>
-  <h3>Other Sketchbooks</h3>
-  <ul>
-    <li><a href="./stolen">Stolen Sketchbook</a></li>
-    <li><a href="./2023#scrap">Scrap Paper</a></li>
-    <li><a href="./2019#leylam">Leylam Sketchbook</a></li>
-    <li><a href="./2026#notes">BSCS2 Notebook</a></li>
-  </ul>
-</div>

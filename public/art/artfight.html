@@ -1,11 +1,15 @@
 ---
 layout: art
 title: Artfight
-description: Attacks I drew for artfight
+description: |
+  Attacks I drew for artfight!! My username is [Stupied](https://artfight.net/~Stupied) if you wanna draw my characters!! If you feel uncomfortable with your character being featured here, please let me know.
 
 css:
 - /meta/css/artfight.css
 ---
+
+<!-- TODO: use the group by expression thingy instead ty. use d3js for stats??? -->
+{% assign yay = site.art | where_exp: "e", "e.tags contains 'artfight'" %}
 
 {% assign total = site.data.artfight | afTotal %}
 {% assign DATA = total | concat: site.data.artfight %}
@@ -42,8 +46,13 @@ css:
           </div>
         </div>
       </div>
+      {% assign wohoo = yay | where: "year", e.year %}
 
-      {% include art/artfight.liquid year = e.year %}
+      <div class="justified-gallery w-space">
+        {% for item in wohoo %}
+          <img src="{{ item.thumbnail }}" alt="{{ item.alt }}" style="--width: {{ item.dime[0] }}; --height: {{ item.dime[1] }};">
+        {% endfor %}
+      </div>
     </section>
 
   {% endfor %}
