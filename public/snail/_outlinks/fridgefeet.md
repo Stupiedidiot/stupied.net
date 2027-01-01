@@ -2,7 +2,7 @@
 title: fridgefeet
 link: https://fridgefeet.neocities.org
 description: Really wholesome art and fun blog.
-ext: gif
+btn_ext: gif
 tags:
   - indieweb
   - art

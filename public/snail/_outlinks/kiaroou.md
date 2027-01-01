@@ -2,7 +2,7 @@
 title: Kiaroou
 link: https://kiaroou.neocities.org
 description:
-ext: png
+btn_ext: png
 tags:
   - indieweb
   - art

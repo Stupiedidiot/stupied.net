@@ -2,7 +2,7 @@
 title: mouseling
 link: https://mouseling.net/
 description:
-ext: png
+btn_ext: png
 tags:
   - indieweb
   - neocities

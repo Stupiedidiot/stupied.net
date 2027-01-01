@@ -3,7 +3,7 @@ date: 2026-12-13T09:30
 title: GoldHillMall
 link: https://goldhillmall.neocities.org
 description: A webcomic about 2000's mall employees. The website is really fun to explore!!
-ext: gif
+btn_ext: gif
 tags:
   - indieweb
   - art

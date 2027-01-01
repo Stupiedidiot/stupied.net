@@ -2,7 +2,7 @@
 title: Indieweb Database
 link: https://petrapixel.neocities.org/indiewebdb/
 description: Directory of Independently ran websites.
-ext: png
+btn_ext: png
 tags:
   - indieweb
   - webring

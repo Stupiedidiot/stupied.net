@@ -2,7 +2,7 @@
 title: Project C190
 link: https://projectc190.net/
 description: Interesting writings on Computer Science topics
-ext: gif
+btn_ext: gif
 tags:
   - indieweb
   - art

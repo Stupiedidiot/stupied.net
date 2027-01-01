@@ -2,7 +2,7 @@
 title: Arataka
 link: https://reigen.moe/
 description: "#1 Reigen Arataka Hater!! A chaotic website with beautiful art,,"
-ext: gif
+btn_ext: gif
 tags:
   - indieweb
   - nekoweb

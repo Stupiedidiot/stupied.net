@@ -2,7 +2,7 @@
 title: breadavota
 link: https://breadavota.cafe/
 description:
-ext: gif
+btn_ext: gif
 tags:
   - indieweb
   - comic

@@ -2,7 +2,7 @@
 title: Derrek
 link: https://derrek.org/
 description:
-ext: gif
+btn_ext: gif
 tags:
   - indieweb
   - art

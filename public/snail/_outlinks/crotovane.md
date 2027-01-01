@@ -2,7 +2,7 @@
 title: crotovane
 link: https://crotovane.neocities.org
 description: Pretty art. Amazing taste in media.
-ext: gif
+btn_ext: gif
 tags:
   - indieweb
   - art

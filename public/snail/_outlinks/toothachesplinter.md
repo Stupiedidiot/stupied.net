@@ -2,7 +2,7 @@
 title: Toothache Splinter
 link: https://toothachesplinter.neocities.org/
 description: Charming OCS and art style.
-ext: gif
+btn_ext: gif
 tags:
   - indieweb
   - art

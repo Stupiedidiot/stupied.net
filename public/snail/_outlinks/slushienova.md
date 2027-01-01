@@ -2,7 +2,7 @@
 title: Slushienova
 link: https://slushienova.neocities.org/
 description: Fugitive Aero, moe art, and neat collections.
-ext: jpg
+btn_ext: jpg
 tags:
   - indieweb
   - neocities

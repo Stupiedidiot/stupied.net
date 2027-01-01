@@ -2,7 +2,7 @@
 title: nomnomnami
 link: https://nomnomnami.com/
 description:
-ext: gif
+btn_ext: gif
 tags:
   - indieweb
   - art

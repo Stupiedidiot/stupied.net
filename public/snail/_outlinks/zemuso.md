@@ -2,7 +2,7 @@
 title: Zemu's Archive
 link: https://zemuso.neocities.org
 description:
-ext: gif
+btn_ext: gif
 tags:
   - indieweb
   - neocities

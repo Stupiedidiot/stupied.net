@@ -2,28 +2,29 @@ module Stupied
     module Outlinks
         Jekyll::Hooks.register :site, :post_read do |site|
             docs = site.collections['outlinks']
+            source = File.join(site.source, "/snail/_img")
             folder = "/outlinks/img/"
-            placeholder = "placeholder.png"
 
             if docs
                 docs.docs.each do |doc|
-                    ext = doc.data['ext'] || 'jpg'
-                    thumbnail = "#{doc.data['slug']}-thumb.png";
-                    button = "#{doc.data['slug']}.#{ ext }";
+                    slug = doc.data['slug'] || doc.basename_without_ext
+                    ext = doc.data['btn_ext'] || 'jpg'
 
-                    raw = File.join(site.source, "/snail/_img", folder, thumbnail)
-                    if File.exist?(raw)
-                        doc.data['thumbnail'] = File.join(folder, thumbnail)
-                        dime = Stupied::Images.getDime(raw)
-                    else
-                        doc.data['thumbnail'] = site.config['placeholder']['img']
-                        doc.data['dime'] = [4,3]
+                    thumb_raw =  File.join(folder, "#{ slug }-thumb.png")
+                    thumb = Stupied::Images.getImg(source, thumb_raw)
+                    doc.data["thumbnail"] = thumb["img"]
+                    doc.data["dime"] = thumb["dime"]
+
+                    btn_raw = File.join(folder, "#{ slug }.#{ ext }")
+                    btn = Stupied::Images.getImg(source, btn_raw)
+                    if btn["success"]
+                        doc.data["button"] = btn["img"]
                     end
 
-                    raw = File.join(site.source, "/snail/_img", folder, button)
-                    if File.exist?(raw)
-                        doc.data['button'] = File.join(folder, button)
-                    end
+                    # puts ext 
+                    # puts btn_raw 
+                    # puts btn 
+                    # puts ""
                 end
             end
         end

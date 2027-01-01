@@ -2,7 +2,7 @@
 link: https://sodascribbles.neocities.org/
 title: SodaScribble
 description: Really charming OCs and animations.
-ext: gif
+btn_ext: gif
 tags:
   - indieweb
   - art

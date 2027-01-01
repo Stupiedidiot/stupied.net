@@ -2,7 +2,7 @@
 title: takefive
 link: https://takefive.jonali.net/
 description: GL webcomic about a band with a strict lead singer and impulsive guitarist.
-ext: png
+btn_ext: png
 tags:
   - indieweb
   - art

@@ -2,7 +2,7 @@
 title: sachersketchbook
 link: https://sachersketchbook.neocities.org
 description: OC artist with really awesome lasso art.
-ext: png
+btn_ext: png
 tags:
   - indieweb
   - art

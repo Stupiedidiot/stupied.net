@@ -2,7 +2,7 @@
 title: Espimyte
 link: https://espimyte.com
 description: Kinda psychedelic,, Has Interesting blogs and collections
-ext: gif
+btn_ext: gif
 tags:
   - indieweb
   - comic

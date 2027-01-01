@@ -2,7 +2,7 @@
 title: saint-images
 link: https://saint-images.neocities.org
 description:
-ext: png
+btn_ext: png
 tags:
   - indieweb
   - blog

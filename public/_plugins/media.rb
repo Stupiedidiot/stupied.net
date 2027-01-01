@@ -10,28 +10,18 @@ module StupiedMedia
 
     Jekyll::Hooks.register :site, :post_read do |site|
         docs = site.collections['media']
+        source = File.join(site.source, "/snail/_img")
         folder = "/media/img/"
-        placeholder = "placeholder.png"
 
         if docs
             docs.docs.each do |doc|
                 slug = "#{doc.data['slug'].downcase}.jpg"
                 doc.data['img'] = slug
                 
-                raw = File.join(site.source, "/snail/_img", folder, slug)
-                if File.exist?(raw)
-                    doc.data['thumbnail'] = File.join(folder, slug)
-                    
-                    dime = FastImage.size(raw)
-                    if dime
-                        doc.data['dime'] = dime
-                    else
-                        doc.data['dime'] = [0,0]
-                    end
-                else
-                    doc.data['thumbnail'] = site.config['placeholder']['img']
-                    doc.data['dime'] = [4,3]
-                end
+                thumb_raw = File.join(folder, slug)
+                thumb = Stupied::Images.getImg(source, thumb_raw)
+                doc.data["thumbnail"] = thumb["img"]
+                doc.data["dime"] = thumb["dime"]
 
                 if(doc.data['rank'])
                     doc.data['tags'] << doc.data['rank'].downcase + "-tier"
@@ -41,8 +31,7 @@ module StupiedMedia
                     doc.data['tags'] << "with-link"
                 end
 
-                if doc.relative_path.include?("/f/") and (doc.data['date'] < Time.now)
-                    doc.data['done'] = true
+                if (doc.data['done'] and (doc.data['date'] < Time.now))
                     doc.data['tags'] << "with-commentary"
                 end
             end

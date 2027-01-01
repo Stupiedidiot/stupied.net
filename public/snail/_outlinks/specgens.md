@@ -2,7 +2,7 @@
 title: specgens
 link: https://specgens.neocities.org
 description: Sci-fi webcomic where humans discovered the secret to immortality
-ext: gif
+btn_ext: gif
 tags:
   - indieweb
   - comic

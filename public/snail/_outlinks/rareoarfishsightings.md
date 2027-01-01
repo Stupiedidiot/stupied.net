@@ -2,7 +2,7 @@
 title: Rare Oarfish Sightings
 link: https://rareoarfishsightings.neocities.org
 description:
-ext: png
+btn_ext: png
 tags:
   - indieweb
   - ocs

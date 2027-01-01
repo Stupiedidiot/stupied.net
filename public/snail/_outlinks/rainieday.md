@@ -2,7 +2,7 @@
 title: rainieday
 link: https://rainieday.neocities.org
 description: Beautiful art and animations.
-ext: gif
+btn_ext: gif
 tags:
   - indieweb
   - art
