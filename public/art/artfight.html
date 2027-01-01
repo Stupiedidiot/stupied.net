@@ -1,6 +1,6 @@
 ---
-layout: art
-title: Artfight
+layout: art-year
+title: Artfight Attacks
 description: |
   Attacks I drew for artfight!! My username is [Stupied](https://artfight.net/~Stupied) if you wanna draw my characters!! If you feel uncomfortable with your character being featured here, please let me know.
 
@@ -13,8 +13,7 @@ css:
 
 {% assign total = site.data.artfight | afTotal %}
 {% assign DATA = total | concat: site.data.artfight %}
-<article id="af_stats" class="padded">
-  <h1>Artfight Attacks</h1>
+<div id="af_stats">
   {% for e in DATA %}
     <section id="{{ e.year }}">
       <div class="af-item">
@@ -56,4 +55,4 @@ css:
     </section>
 
   {% endfor %}
-</article>
+</div>

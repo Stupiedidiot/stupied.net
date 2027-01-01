@@ -3,12 +3,12 @@ module StupiedMedia
     require 'time'
 
     date_start = Date.parse("2024-01-01")
-    date_end = Date.today # >> -1
 
     Jekyll::Hooks.register :site, :post_read do |site|
         next unless site.config['deploying']
 
-        text = site.data['wrap-text']
+        date_end = site.time.to_date
+        yaml = site.data['wrap-text']
         categories = [
             site.collections['art'],
             site.collections['posts'],
@@ -19,7 +19,7 @@ module StupiedMedia
         curr = date_start
         folder = "wrap"
 
-        while curr < date_end
+        while curr <= date_end
             data = {}
             categories.each do | cat |
                 next unless cat
@@ -38,11 +38,12 @@ module StupiedMedia
                 title = curr.strftime("%B %Y")
                 filename = curr.strftime("%Y-%m")
                 url = "/#{ folder }/#{ filename }"
-                
-                if data['art']
-                    thumbnail = data['art'][0].data['thumbnail']
-                    alt = data['art'][0].data['alt']
+                content = yaml.dig(filename, "text")
+            
+                if data.dig("art", 0)
+                    thumbnail = data.dig("art", 0).data["thumbnail"]
                 end
+                alt = "Thumbnail for #{ title }"
 
                 data = {
                     "date" => curr.to_time,
@@ -51,11 +52,9 @@ module StupiedMedia
                     "data" => data,
                     "index" => months.size,
                     "thumbnail" => thumbnail,
+                    "content" => content,
                     "alt" => alt
                 }
-                if text[filename]
-                    data['content'] = text[filename]
-                end
                 months << data
 
                 page = Jekyll::PageWithoutAFile.new(site, site.source, folder, filename + ".html")
@@ -67,7 +66,10 @@ module StupiedMedia
             curr = curr >> 1
         end
 
-        months.pop
+        if months.last["date"].to_date == date_end
+            months.pop
+        end
+
         site.data["wrap"] = months
     end
 end
